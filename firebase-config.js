@@ -10,5 +10,6 @@ export const firebaseWebConfig = {
   appId: "1:146360129626:web:61afce60cc57d997316063",
   measurementId: "G-4D3356KQ75"
 };
-// Banque désactivée jusqu'à la configuration et aux tests de sécurité Firestore.
-export const firebaseConfig = null;
+// Banque activée après publication des règles Firestore.
+export const firebaseConfig = firebaseWebConfig;
+export const googleEnabled = true;
