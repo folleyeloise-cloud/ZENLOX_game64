@@ -59,8 +59,9 @@
 </div></main></template>
 <script type="module">
 const $=id=>document.getElementById(id);
+async function fallbackBank(){const loading=$('loading'),button=document.createElement('button');button.textContent='🪙 Ouvrir banque & administration';button.className='primary';loading.append(button);$('bankClose').onclick=()=>$('bankDialog').close();$('bankGameNotice').textContent='La 3D est indisponible sur cet appareil.';button.onclick=()=>{if(!$('bankDialog').open)$('bankDialog').showModal()};try{const C=await import('./zenlox-cloud.js'),ui=mountBank(C,()=>{},false);await C.watchAccount(ui.display,e=>ui.note(C.friendlyError(e)))}catch(e){$('bankHost').textContent='Banque indisponible. Vérifie ton réseau puis recharge la page.'}}
 let T;
-try{T=await import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js')}catch(e){$('loading').innerHTML='<h2>La 3D ne charge pas</h2><p>Vérifie ta connexion Internet et recharge la page.</p>';throw e}
+try{T=await import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js')}catch(e){$('loading').innerHTML='<h2>La 3D ne charge pas</h2><p>Vérifie ta connexion Internet et recharge la page.</p>';await fallbackBank();throw e}
 const catalog={
  top:[
   ['hoodie','Sweat à capuche',0x2e466b,0x8eddf3,'weave','hoodie'],
@@ -254,7 +255,7 @@ async function claimCloud(kind){if(!cloudApi||!cloudState?.wallet||claimBusy)ret
  claimBusy=true;updateReservePanel();try{await cloudApi.claim(kind,qty);if(kind==='wood'){profile.woodReserve=Math.min(1000000,profile.woodReserve+qty);if(screen==='play'&&mode==='survie'&&(!isCoop()||peerRole==='host')){const used=Math.min(profile.woodReserve,250-wood);wood+=used;profile.woodReserve-=used;sendSurvivalState(true);updateBuildButtons()}}else{profile.grenades=Math.min(999,profile.grenades+qty);if(screen==='play'&&mode!=='parkour')updateInventory()}save();$('reserveNote').textContent='Réserve importée dans le jeu.'}catch(e){$('reserveNote').textContent=cloudApi.friendlyError(e)}finally{claimBusy=false;updateReservePanel()}}
 $('useWood').onclick=()=>claimCloud('wood');$('useGrenades').onclick=()=>claimCloud('grenades');
 let renderer;
-try{renderer=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance'})}catch(e){$('loading').innerHTML='<h2>3D indisponible</h2><p>Essaie dans Chrome avec l’accélération graphique activée.</p>';throw e}
+try{renderer=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance'})}catch(e){$('loading').innerHTML='<h2>3D indisponible</h2><p>Essaie dans Chrome avec l’accélération graphique activée.</p>';await fallbackBank();throw e}
 renderer.setPixelRatio(Math.min(devicePixelRatio,1.35));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;document.body.prepend(renderer.domElement);
 const cam=new T.PerspectiveCamera(63,innerWidth/innerHeight,.1,180),ray=new T.Raycaster(),clock=new T.Clock();
 const V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z);
@@ -599,12 +600,12 @@ function frame(){requestAnimationFrame(frame);const dt=Math.min(.045,clock.getDe
 if(mode==='survie'&&!matchEnded&&!updateSurvival(dt))return;updatePulses(dt);
 for(let i=effects.length-1;i>=0;i--)if(time>effects[i].expiry){let o=effects[i].object;scene.remove(o);o.geometry.dispose();o.material.dispose();effects.splice(i,1)}updateCamera();$('gameInfo').textContent=mode==='duel'?'TOI ❤️ '+Math.ceil(hp)+' · AMI ❤️ '+Math.ceil(remoteHP):(mode==='sniper'?selected().name:mode==='parkour'?'Niv. '+parkLevel+' · '+Math.min(platforms.length,Math.max(1,checkpoint+1))+'/'+platforms.length:'Vague '+wave+' · ❤️ '+Math.ceil(hp)+(isCoop()?' · 👥 '+(1+partyPlayers.size)+'/4':'')+' · 🪵 '+wood+(shelter?.stage>=2?' · 🏠 '+Math.ceil(shelter.hp)+'%':''))+' · 🪙 '+score+' ('+profile.coins+' total)'}else if(avatar){avatar.rotation.y=Math.PI+.3+previewAngle+Math.sin(performance.now()*.0007)*(catalogOpen?.15:.4);animatePerson(avatar,false,0)}renderer.render(scene,cam)}
 preview();changeScreen('menu');$('loading').classList.add('hidden');frame();
-function mountBank(C,onPower){const host=document.getElementById('bankHost');host.replaceChildren();const root=host.attachShadow({mode:'open'});root.append(document.getElementById('bankTemplate').content.cloneNode(true));
+function mountBank(C,onPower,gameAvailable=true){const host=document.getElementById('bankHost');host.replaceChildren();const root=host.attachShadow({mode:'open'});root.append(document.getElementById('bankTemplate').content.cloneNode(true));
 const $=id=>root.getElementById(id);let state=null,busy=false,activeTab='bank';
 function select(tab){activeTab=tab==='admin'&&state?.admin?'admin':'bank';show('adminTab',!!state?.admin);show('bankView',activeTab==='bank');show('admin',activeTab==='admin'&&!!state?.admin);$('bankTab').setAttribute('aria-pressed',String(activeTab==='bank'));$('adminTab').setAttribute('aria-pressed',String(activeTab==='admin'))}
 $('bankTab').onclick=()=>{select('bank');host.scrollTop=0};
 $('adminTab').onclick=()=>{select('admin');host.scrollTop=0};
-$('gamePowers').onclick=()=>{if(!state?.admin)return;$('grantCode').value='';onPower()};
+$('gamePowers').classList.toggle('hidden',!gameAvailable);$('gamePowers').onclick=()=>{if(!gameAvailable||!state?.admin)return;$('grantCode').value='';onPower()};
 const note=t=>$('status').textContent=t;
 const show=(id,on)=>$(id).classList.toggle('hidden',!on);
 function el(tag,text){const e=document.createElement(tag);if(text)e.textContent=text;return e}
