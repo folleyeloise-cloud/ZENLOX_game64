@@ -19,19 +19,20 @@
 #inventory{position:absolute;z-index:4;bottom:calc(max(126px,env(safe-area-inset-bottom)) + 15px);left:50%;transform:translateX(-50%);width:min(510px,96%);background:#102036ce;padding:7px;border:1px solid #ffffff36;border-radius:12px;box-shadow:0 6px 25px #0003;pointer-events:auto}
 .invHead{display:flex;align-items:center;justify-content:space-between;font-size:12px;gap:7px;padding:0 2px 6px}.invHead button{padding:5px 8px;font-size:11px;background:#385d78;border-radius:6px;white-space:nowrap}#weaponSlots{display:flex;gap:4px;overflow-x:auto;scrollbar-width:thin}#weaponSlots button{border-radius:8px;white-space:nowrap;flex:1;min-width:48px;font-size:11px;padding:9px 5px;background:#223b50;color:#d9ecf5}#weaponSlots button.active{background:#68e0ee!important;border-color:#fff8;color:#082032!important}#weaponSlots button.grenade{background:#6b563b;color:#fff4d2}#weaponSlots button.grenade.empty{opacity:.7}.tabs button{font-size:12px}
 @media(max-height:500px) and (orientation:landscape){#inventory{bottom:8px;width:min(440px,54%)}#weaponSlots button{padding:7px 3px;min-width:40px}.invHead{font-size:11px}}
-#ammoRow{display:flex;align-items:center;justify-content:space-between;gap:7px;margin:3px 0 5px;font-size:12px;color:#c5e8ff}#reloadBtn{padding:5px 10px;font-size:12px;background:#1f5576}#reloadBtn:disabled{opacity:.55}#partyStart{width:100%}#partyRoster{font-weight:700;color:#9be2bd}#inventory{bottom:calc(max(126px,env(safe-area-inset-bottom)) + 15px)}@media(max-height:500px) and (orientation:landscape){#inventory{bottom:8px}}</style></head>
+#ammoRow{display:flex;align-items:center;justify-content:space-between;gap:7px;margin:3px 0 5px;font-size:12px;color:#c5e8ff}#reloadBtn{padding:5px 10px;font-size:12px;background:#1f5576}#reloadBtn:disabled{opacity:.55}#partyStart{width:100%}#partyRoster{font-weight:700;color:#9be2bd}#inventory{bottom:calc(max(126px,env(safe-area-inset-bottom)) + 15px)}@media(max-height:500px) and (orientation:landscape){#inventory{bottom:8px}}.catalogHeader{display:flex;align-items:center;justify-content:space-between;margin:9px 0 7px}.catalogHeader h3{margin:0;font-size:19px}.catalogHeader button{font-size:11px;padding:7px 10px}#catalogTabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 9px;scrollbar-width:thin}#catalogTabs button{flex:none;padding:7px 10px;font-size:12px;border-radius:20px;white-space:nowrap}#catalogTabs .selected{background:#d5f7f4;color:#12333d;border-color:transparent}#catalogGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.catalogCard{padding:0 0 8px;overflow:hidden;text-align:left;background:#1a293b;border:1px solid #40516a;min-width:0;border-radius:11px;display:flex;flex-direction:column;align-items:stretch}.catalogCard.equipped{border-color:#67eddc;box-shadow:inset 0 0 0 1px #67eddc;background:#214549}.catalogCard b{font-size:11px;line-height:1.15;padding:6px 6px 2px;white-space:normal;overflow-wrap:anywhere;min-height:31px}.catalogCard small{padding:0 6px;color:#afd6cd;font-size:10px}.garmentImage{display:block;aspect-ratio:4/3;width:100%;overflow:hidden;background:linear-gradient(140deg,#32465d,#182539)}.garmentImage img{display:block;width:100%;height:100%;object-fit:cover}#bodyOptions{margin:14px 0 10px;padding:10px;background:#1a2a3d;border:1px solid #ffffff25;border-radius:10px;font-size:13px}#bodyOptions summary{cursor:pointer}#avatarDone{width:100%;margin-top:5px}#shop.catalogMode{width:min(500px,48%)}@media(max-width:719px) and (min-height:500px){#shop.catalogMode{width:100%;max-height:58%;padding:12px 12px max(16px,env(safe-area-inset-bottom))}#shop.catalogMode .shopHead h2{font-size:19px;margin:2px 0}#shop.catalogMode .shopHead button{padding:6px 11px}#shop.catalogMode .tabs{margin:5px 0}#shop.catalogMode .tabs button{padding:7px 4px}#catalogGrid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-height:500px) and (orientation:landscape){#shop.catalogMode{width:min(390px,52%);max-height:calc(100% - 46px)}} </style></head>
 <body>
 <div id="top"><div id="brand"><b>ZENLOX</b> GAMES</div><div class="pill" id="wallet">🪙 0</div></div>
 <main id="menu"><h1>Choisis ton défi.</h1><p>Trois mondes, un personnage.</p><div class="modes">
-<button class="mode" data-mode="sniper" style="--tone:#b43950"><em>🎯</em><span>Sniper<small>Entraînement contre des robots</small></span><span class="arrow">›</span></button>
+<button class="mode" data-mode="sniper" style="--tone:#b43950"><em>🎯</em><span>Sniper<small>Entraînement contre des bots 3D</small></span><span class="arrow">›</span></button>
 <button class="mode" id="duelOpen" style="--tone:#b87838"><em>⚔️</em><span>Duel 1 contre 1<small>Invite un ami avec un code</small></span><span class="arrow">›</span></button><button class="mode" data-mode="parkour" style="--tone:#167e88"><em>🏃</em><span>Parkour<small>3 niveaux avec obstacles mobiles</small></span><span class="arrow">›</span></button>
 <button class="mode" data-mode="survie" style="--tone:#63884e"><em>🧟</em><span>Survie<small>Collecte du bois, construis ton abri</small></span><span class="arrow">›</span></button><button class="mode" id="coopOpen" style="--tone:#507d5b"><em>👥</em><span>Survie en équipe<small>2 à 4 joueurs · Abri partagé</small></span><span class="arrow">›</span></button></div>
-<button class="primary" id="shopOpen">🛒 Boutique & personnage</button><small class="sub">Version 0.7 · Solo & multijoueur bêta · Pièces virtuelles gratuites</small></main>
-<section id="shop" class="hidden"><div class="shopHead"><h2>Mon équipement</h2><button id="shopBack">Fermer</button></div><div class="tabs"><button class="active" id="tabGear">Armes</button><button id="tabSkins">Skins & objets</button><button id="tabAvatar">Personnage</button></div><div id="gearList" class="items"></div><div id="skinList" class="items hidden"></div><div class="field" id="sightRow"><label for="sight">Viseur</label><select id="sight"><option value="classic">Croix</option><option value="dot">Point lumineux</option><option value="ring">Cercle</option><option value="precision">Précision</option></select></div><div id="avatarList" class="hidden">
-<div class="field"><label for="shirt">Tenue</label><select id="shirt"><option value="blue">Bleu océan</option><option value="red">Rouge feu</option><option value="green">Vert forêt</option><option value="purple">Violet néon</option><option value="black">Noir nuit</option></select></div>
+<button class="primary" id="shopOpen">🛒 Boutique & catalogue</button><small class="sub">Version 0.8 · Solo & multijoueur bêta · Pièces virtuelles gratuites</small></main>
+<section id="shop" class="hidden"><div class="shopHead"><h2>Mon équipement</h2><button id="shopBack">Fermer</button></div><div class="tabs"><button class="active" id="tabGear">Armes</button><button id="tabSkins">Skins & objets</button><button id="tabAvatar">Catalogue</button></div><div id="gearList" class="items"></div><div id="skinList" class="items hidden"></div><div class="field" id="sightRow"><label for="sight">Viseur</label><select id="sight"><option value="classic">Croix</option><option value="dot">Point lumineux</option><option value="ring">Cercle</option><option value="precision">Précision</option></select></div><div id="avatarList" class="hidden">
+<div class="catalogHeader"><h3>Mon dressing</h3><button id="turnAvatar" aria-label="Tourner le personnage">↻ Tourner</button></div><div id="catalogTabs" aria-label="Catégories de vêtements"></div><div id="catalogGrid" aria-live="polite"></div><details id="bodyOptions"><summary>Visage et couleurs</summary>
 <div class="field"><label for="skin">Peau</label><select id="skin"><option value="light">Claire</option><option value="tan">Dorée</option><option value="brown">Brune</option><option value="deep">Foncée</option></select></div>
-<div class="field"><label for="hair">Couleur des cheveux</label><select id="hair"><option value="dark">Noirs</option><option value="gold">Blonds</option><option value="brown">Châtains</option><option value="pink">Roses</option></select></div>
-<div class="field"><label for="hairStyle">Coiffure</label><select id="hairStyle"><option value="short">Courts</option><option value="spiky">En piques</option><option value="swept">Mèche</option><option value="curly">Bouclés</option><option value="long">Longs</option><option value="bald">Crâne rasé</option></select></div><div class="field"><label for="hat">Accessoire</label><select id="hat"><option value="none">Aucun</option><option value="cap">Casquette</option><option value="visor">Visière futuriste</option><option value="hood">Bonnet</option></select></div>
+<div class="field"><label for="hair">Cheveux</label><select id="hair"><option value="dark">Noirs</option><option value="gold">Blonds</option><option value="brown">Châtains</option><option value="pink">Roses</option></select></div>
+<div class="field"><label for="eye">Yeux</label><select id="eye"><option value="brown">Marron</option><option value="blue">Bleus</option><option value="green">Verts</option><option value="grey">Gris</option></select></div>
+</details>
 <button class="primary" id="avatarDone">Enregistrer</button></div><p id="shopNote" role="status"></p></section>
 <section id="levels" class="hidden"><div class="shopHead"><h2>Parkour</h2><button id="levelsBack">Retour</button></div><p>Termine un niveau pour débloquer le suivant.</p><div id="levelList" class="items"></div></section>
 <section id="lobby" class="hidden"><div class="shopHead"><h2 id="lobbyTitle">Duel privé 1 vs 1</h2><button id="lobbyBack">Retour</button></div><p id="lobbyDesc">Joue contre un ami, chacun sur son téléphone.</p><button class="primary" id="createRoom">Créer un salon</button><div id="roomCodeBox" class="hidden"><p>Partage ce code avec tes amis :</p><div class="roomCode"><b id="roomCode"></b><button id="copyRoom">Copier</button></div><div id="partyOptions" class="hidden"><p id="partyRoster">1 / 4 joueurs</p><button id="partyStart" class="primary" disabled>Lancer la partie</button></div></div><div class="joinRow"><input id="joinCode" maxlength="8" autocomplete="off" autocapitalize="characters" placeholder="Code d’invitation"><button id="joinRoom">Rejoindre</button></div><p id="lobbyStatus" role="status">Invite uniquement des personnes que tu connais.</p><small class="sub">Mode expérimental · connexion directe · sans compte ni chat</small></section>
@@ -43,6 +44,146 @@
 const $=id=>document.getElementById(id);
 let T;
 try{T=await import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js')}catch(e){$('loading').innerHTML='<h2>La 3D ne charge pas</h2><p>Vérifie ta connexion Internet et recharge la page.</p>';throw e}
+const catalog={
+ top:[
+  ['hoodie','Sweat à capuche',0x2e466b,0x8eddf3,'weave','hoodie'],
+  ['varsity','Veste Campus',0x2d353d,0xe9ddd1,'varsity','varsity'],
+  ['denim','Veste en jean',0x486889,0xa0bdd7,'denim','jacket'],
+  ['techwear','Veste Techwear',0x252b36,0x8b9fac,'carbon','jacket'],
+  ['plaid','Chemise à carreaux',0x9a3e45,0x312c36,'plaid','shirt'],
+  ['sunset','T-shirt Sunset',0xe8a16b,0x713a62,'sunset','tee'],
+  ['sport','Maillot Éclipse',0x232e48,0x62d3b2,'sport','tee'],
+  ['camo','Veste Forêt',0x60715a,0x243b31,'camo','jacket'],
+  ['puffer','Doudoune Glacier',0xb7cddd,0x58687b,'puffer','puffer'],
+  ['leather','Blouson Rider',0x3c2c29,0xc0a88c,'leather','jacket']
+ ],
+ bottom:[
+  ['jeans','Jean délavé',0x425d7e,0x8da5b7,'denim','jeans'],
+  ['cargo','Cargo sable',0x96836a,0x665b4d,'weave','cargo'],
+  ['jogger','Jogging anthracite',0x373a43,0xc4c7cd,'sport','jogger'],
+  ['ripped','Jean noir usé',0x343a42,0x7d8590,'ripped','jeans'],
+  ['shorts','Short street',0x526372,0xc6bdb0,'weave','shorts'],
+  ['forest','Cargo forêt',0x68765b,0x394b40,'camo','cargo'],
+  ['cream','Pantalon crème',0xc6b79c,0x8d7a63,'weave','jeans']
+ ],
+ shoes:[
+  ['sneakers','Baskets classiques',0xede8e0,0x323d49,'leather','sneakers'],
+  ['high','Baskets montantes',0x2b3545,0xc75061,'leather','high'],
+  ['runner','Running néon',0x373f4e,0x63e1c0,'sport','runner'],
+  ['boots','Bottes Explorer',0x6d5142,0xa88d70,'leather','boots'],
+  ['skate','Chaussures Skate',0x633f5f,0xe6d7ce,'weave','sneakers']
+ ],
+ hat:[
+  ['none','Sans chapeau',0x718198,0xb7c6dc,'weave','none'],
+  ['cap','Casquette brodée',0x273b58,0xd1e8dd,'denim','cap'],
+  ['hood','Bonnet côtelé',0x7a465b,0xe2bec9,'knit','hood'],
+  ['visor','Visière futuriste',0x233d50,0x5ff1e3,'carbon','visor'],
+  ['bucket','Bob Explorer',0xc3ac89,0x665d4c,'weave','bucket'],
+  ['headphones','Casque audio',0x2d3747,0x99cced,'leather','headphones'],
+  ['helmet','Casque Orbit',0x495767,0xffbc68,'carbon','helmet']
+ ],
+ accessory:[
+  ['none','Aucun accessoire',0x718198,0xb7c6dc,'weave','none'],
+  ['glasses','Lunettes de soleil',0x253343,0x829bad,'carbon','glasses'],
+  ['scarf','Écharpe Cozy',0xc86455,0xe7d2ab,'plaid','scarf'],
+  ['backpack','Sac à dos Metro',0x384e67,0x95b2c5,'weave','backpack'],
+  ['chain','Collier argenté',0x9faeb9,0xc6d4df,'metal','chain'],
+  ['mask','Masque Orbit',0x303a44,0x6bcecb,'carbon','mask']
+ ],
+ hairStyle:[
+  ['short','Courts',0x49382f,0x96765a,'weave','short'],
+  ['spiky','En piques',0x49382f,0x96765a,'weave','spiky'],
+  ['swept','Mèche',0x49382f,0x96765a,'weave','swept'],
+  ['curly','Bouclés',0x49382f,0x96765a,'weave','curly'],
+  ['long','Longs',0x49382f,0x96765a,'weave','long'],
+  ['bald','Crâne rasé',0x9e785b,0xf2bc88,'weave','bald']
+ ]
+};
+const ensembles=[
+ {id:'campus',name:'Campus',top:'varsity',bottom:'jeans',shoes:'high',hat:'cap',accessory:'backpack',hairStyle:'swept'},
+ {id:'street',name:'Street 92',top:'techwear',bottom:'jogger',shoes:'runner',hat:'headphones',accessory:'glasses',hairStyle:'short'},
+ {id:'explorer',name:'Explorer',top:'camo',bottom:'cargo',shoes:'boots',hat:'bucket',accessory:'backpack',hairStyle:'short'},
+ {id:'cozy',name:'Glacier',top:'puffer',bottom:'cream',shoes:'sneakers',hat:'hood',accessory:'scarf',hairStyle:'curly'},
+ {id:'orbit',name:'Orbit',top:'sport',bottom:'ripped',shoes:'runner',hat:'helmet',accessory:'mask',hairStyle:'short'}
+];
+const garment=(type,id)=>catalog[type].find(v=>v[0]===id)||catalog[type][0];
+const wardrobeKeys=['top','bottom','shoes','hat','accessory','hairStyle'];
+const isGarment=(type,id)=>catalog[type].some(v=>v[0]===id);
+const texCache=new Map();
+function patternTexture(base,accent,type,metal=false){
+ const key=[base,accent,type,metal].join(':');if(texCache.has(key))return texCache.get(key);
+ const n=128,pixels=new Uint8Array(n*n*4),a=[base>>16&255,base>>8&255,base&255],b=[accent>>16&255,accent>>8&255,accent&255];
+ let seed=127;
+ for(let y=0;y<n;y++)for(let x=0;x<n;x++){
+  seed=(Math.imul(seed,1664525)+1013904223)|0;let noise=((seed>>>24)/255-.5),u=x/n,v=y/n,m=0,light=0;
+  let warp=Math.sin(2*Math.PI*x/4)*Math.sin(2*Math.PI*y/3);
+  switch(type){
+   case 'plaid':m=(x%32<6||y%32<6)?.75:(x%16<2||y%16<2)?.37:.04;break;
+   case 'camo':{let z=Math.sin(x*.15+Math.cos(y*.14)*2)+Math.cos(y*.18+x*.065)+Math.sin((x+y)*.08);m=z>.85?.76:z<-.70?.43:.02;break}
+   case 'denim':case 'ripped': light+=Math.sin((x+y)*Math.PI/2)*8+Math.sin(y*.08)*3;m=type==='ripped'&&y>65&&y<81&&x>30&&x<95?.45:.06;break;
+   case 'sport':m=(x>12&&x<23)||(x>105&&x<116)?1:(y>113?.55:0);break;
+   case 'varsity':m=y>114?.87:((y>110&&y<114)?.45:0);break;
+   case 'sunset':m=Math.max(0,Math.sin(v*Math.PI))*.73;if(Math.sin((x+y)*.18)>.85&&v>.52)m*=.6;break;
+   case 'carbon':light+=((Math.floor(x/4)+Math.floor(y/4))%2)*12-6;m=.08;break;
+   case 'puffer':light+=Math.sin(y*Math.PI/16)*9-(y%16<2?21:0);break;
+   case 'knit':light+=Math.sin(x*Math.PI/3)*12;break;
+   case 'leather':light+=Math.sin(x*.71+y*.91)*3;break;
+   case 'metal':light+=Math.sin(y*.9)*8+Math.sin(y*.27)*6;m=.05;break;
+   case 'ice':m=Math.sin(x*.15+y*.07+Math.sin(y*.17))>.55?.62:.10;break;
+   case 'neon':m=(x+y)%48<5?.98:.03;break;
+   case 'flame':m=Math.max(0,Math.sin(x*.08+Math.sin(y*.06)*2))*.65;break;
+   case 'royal':m=(Math.floor(x/12)+Math.floor(y/12))%2?.24:.05;break;
+   default:light+=warp*4;
+  }
+  light+=noise*(metal?13:17);let j=(y*n+x)*4;
+  for(let k=0;k<3;k++)pixels[j+k]=Math.max(0,Math.min(255,Math.round(a[k]*(1-m)+b[k]*m+light)));
+  pixels[j+3]=255;
+ }
+ const tex=new T.DataTexture(pixels,n,n);tex.colorSpace=T.SRGBColorSpace;tex.magFilter=T.LinearFilter;tex.minFilter=T.LinearMipmapLinearFilter;tex.generateMipmaps=true;tex.needsUpdate=true;tex.userData.shared=true;texCache.set(key,tex);return tex;
+}
+function clothMap(obj,item,alt=false){const base=alt?item[3]:item[2],accent=alt?item[2]:item[3];obj.material.color.setHex(0xffffff);obj.material.map=patternTexture(base,accent,item[4]);obj.material.roughness=.92;obj.material.needsUpdate=true;return obj}
+function weaponMap(obj,base,accent,pattern){obj.material.color.setHex(0xffffff);obj.material.map=patternTexture(base,accent,pattern,true);obj.material.roughness=.46;obj.material.metalness=.38;obj.material.needsUpdate=true;return obj}
+const hex=c=>'#'+c.toString(16).padStart(6,'0');
+let catalogTab='top',previewAngle=0,catalogOpen=false;
+const thumbCache=new Map();
+function clothThumb(type,item){
+ const key=type+':'+item[0];if(thumbCache.has(key))return thumbCache.get(key);
+ const canvas=document.createElement('canvas');canvas.width=160;canvas.height=120;const c=canvas.getContext?.('2d');if(!c)return '';
+ let grad=c.createLinearGradient(0,0,160,120);grad.addColorStop(0,'#2d4056');grad.addColorStop(1,'#142132');c.fillStyle=grad;c.fillRect(0,0,160,120);
+ c.fillStyle='#0c1525';c.beginPath();c.ellipse(80,105,47,7,0,0,Math.PI*2);c.fill();
+ const tile=document.createElement('canvas');tile.width=tile.height=128;const ctx=tile.getContext('2d');const image=ctx.createImageData(128,128);image.data.set(patternTexture(item[2],item[3],item[4]).image.data);ctx.putImageData(image,0,0);
+ const pat=c.createPattern(tile,'repeat');const fill=pat||hex(item[2]);const alt=hex(item[3]);
+ function shape(points,color=fill){c.beginPath();points.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.closePath();c.fillStyle=color;c.fill();c.strokeStyle='#c1d5e355';c.lineWidth=1.5;c.stroke()}
+ function line(points,color=alt,width=2){c.beginPath();points.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.strokeStyle=color;c.lineWidth=width;c.stroke()}
+ function ellipse(x,y,rx,ry,col){c.beginPath();c.ellipse(x,y,rx,ry,0,0,Math.PI*2);c.fillStyle=col;c.fill()}
+ if(type==='top'){
+  if(item[5]==='hoodie')ellipse(80,28,21,17,fill);
+  let long=item[5]!=='tee';shape([[58,24],[44,31],[22,long?75:52],[39,long?84:60],[48,49],[48,101],[112,101],[112,49],[121,long?84:60],[138,long?75:52],[116,31],[102,24],[92,36],[68,36]]);
+  if(item[5]==='varsity'){shape([[58,24],[44,31],[22,75],[39,84],[52,48]],alt);shape([[102,24],[116,31],[138,75],[121,84],[108,48]],alt)}
+  if(['jacket','varsity','puffer','shirt'].includes(item[5]))line([[80,35],[80,100]],'#bac5d2',2);
+  if(item[5]==='hoodie'){line([[69,36],[69,55],[67,63]],alt,2);line([[91,36],[91,55],[93,63]],alt,2);shape([[60,77],[100,77],[105,93],[55,93]],hex(item[2]))}
+  if(item[5]==='puffer')for(let y=50;y<100;y+=12)line([[49,y],[111,y]],'#34475999',1.5);
+  if(item[5]==='tee'){shape([[71,52],[85,44],[96,50],[88,62],[76,68],[65,63]],alt)}
+  line([[49,98],[110,98]],alt,3);
+ }else if(type==='bottom'){const short=item[5]==='shorts',end=short?73:104;shape([[55,15],[105,15],[109,39],[106,end],[85,end],[80,49],[75,end],[54,end],[51,39]]);line([[55,22],[105,22]],alt,4);line([[80,22],[80,42]],'#202b37',2);if(item[5]==='cargo'){shape([[55,45],[70,45],[70,69],[55,69]],alt);shape([[90,45],[105,45],[105,69],[90,69]],alt)}}
+ else if(type==='shoes'){shape([[24,88],[35,66],[60,66],[73,item[5]==='boots'||item[5]==='high'?33:59],[111,item[5]==='boots'||item[5]==='high'?29:59],[114,86],[141,94],[130,102],[26,101]]);shape([[24,88],[142,92],[140,103],[24,103]],alt);for(let i=0;i<4;i++)line([[66+i*7,63-i*4],[83+i*7,69-i*4]],'#ecedf1',2)}
+ else if(type==='hat'){if(item[5]==='none'){ellipse(80,60,32,39,'#52657c');line([[56,84],[104,36]],'#b4c3d1',4)}else if(item[5]==='headphones'){c.strokeStyle=fill;c.lineWidth=12;c.beginPath();c.arc(80,60,34,Math.PI,0);c.stroke();shape([[39,58],[53,58],[53,94],[39,94]]);shape([[107,58],[121,58],[121,94],[107,94]])}else{ellipse(80,59,39,34,fill);ellipse(80,item[5]==='bucket'?83:72,item[5]==='bucket'?55:44,12,alt);if(item[5]==='visor'||item[5]==='helmet')ellipse(80,62,34,11,alt)}}
+ else if(type==='accessory'){switch(item[5]){case 'glasses':shape([[35,48],[73,48],[74,71],[41,75]],fill);shape([[87,48],[125,48],[119,75],[86,71]],fill);line([[73,57],[87,57]],alt,4);break;case 'backpack':shape([[55,24],[105,24],[119,48],[115,98],[45,98],[41,48]],fill);shape([[57,61],[103,61],[103,88],[57,88]],alt);break;case 'scarf':ellipse(80,46,49,22,fill);shape([[89,53],[110,53],[108,105],[89,105]],alt);break;case 'mask':shape([[38,45],[80,61],[122,45],[111,86],[80,99],[49,86]],fill);break;case 'chain':c.strokeStyle=alt;c.lineWidth=6;c.beginPath();c.arc(80,43,35,.15,Math.PI-.15);c.stroke();ellipse(80,86,8,8,alt);break;default:ellipse(80,60,32,39,'#52657c');line([[56,84],[104,36]],'#b4c3d1',4)}}
+ else{ellipse(80,65,29,36,'#bb8d6a');if(item[5]!=='bald'){ellipse(80,43,34,22,fill);if(item[5]==='long'){ellipse(54,73,11,29,fill);ellipse(107,73,11,29,fill)}if(item[5]==='curly')for(let i=0;i<7;i++)ellipse(48+i*10,33+Math.sin(i)*6,10,12,fill);if(item[5]==='spiky')for(let i=0;i<5;i++)shape([[49+i*12,43],[53+i*12,15],[65+i*12,45]],fill);if(item[5]==='swept')ellipse(69,45,24,13,fill)}ellipse(70,65,2.5,3,'#303744');ellipse(90,65,2.5,3,'#303744')}
+ const url=canvas.toDataURL('image/png');thumbCache.set(key,url);return url
+}
+const catalogTabs=[['top','Hauts'],['bottom','Pantalons'],['shoes','Chaussures'],['hat','Chapeaux'],['accessory','Accessoires'],['hairStyle','Coiffures'],['sets','Tenues']];
+function fillCatalog(){
+ const nav=$('catalogTabs');nav.replaceChildren();for(const [id,name] of catalogTabs){let b=document.createElement('button');b.textContent=name;b.className=id===catalogTab?'selected':'';b.onclick=()=>{catalogTab=id;fillCatalog()};nav.append(b)}
+ const grid=$('catalogGrid');grid.replaceChildren();const entries=catalogTab==='sets'?ensembles:catalog[catalogTab];
+ for(const item of entries){const set=catalogTab==='sets',id=set?item.id:item[0],name=set?item.name:item[1],active=set?wardrobeKeys.every(k=>profile[k]===item[k]):profile[catalogTab]===id;
+  const card=document.createElement('button');card.className='catalogCard'+(active?' equipped':'');card.setAttribute('aria-pressed',String(active));const picture=document.createElement('div');picture.className='garmentImage';
+  const display=set?garment('top',item.top):item,src=clothThumb(set?'top':catalogTab,display);if(src){const img=document.createElement('img');img.src=src;img.alt='';picture.append(img)}else picture.style.background=hex(display[2]);
+  const title=document.createElement('b');title.textContent=name;const state=document.createElement('small');state.textContent=active?'Équipé':set?'Tenue complète':'Gratuit';card.append(picture,title,state);
+  card.onclick=()=>{if(set){for(const k of wardrobeKeys)profile[k]=item[k]}else profile[catalogTab]=id;save();preview();fillCatalog();$('shopNote').textContent=name+' équipé.'};grid.append(card)
+ }
+}
+
 const gear=[
 {id:'nova',name:'Nova',short:'Nova',cost:0,color:0x64c9df,desc:'Sniper de départ · +5 pièces',reward:5,damage:38,cooldown:.66,auto:false},
 {id:'phantom',name:'Phantom',short:'Phantom',cost:0,color:0x9c80ff,desc:'Sniper · +7 pièces',reward:7,damage:42,cooldown:.65,auto:false},
@@ -62,8 +203,8 @@ const grenadePrice=25;
 const palettes={shirt:{blue:0x2877c7,red:0xce4352,green:0x3c9c6e,purple:0x8954c2,black:0x222b37},skin:{light:0xf0c7a6,tan:0xbf8656,brown:0x905637,deep:0x503221},hair:{dark:0x252229,gold:0xe9bf64,brown:0x764731,pink:0xe97099}};
 const hairStyles=['short','spiky','swept','curly','long','bald'];
 const profileKey='zenloxProfile02';
-const profile={coins:0,owned:gear.map(g=>g.id),equipped:'nova',shirt:'blue',skin:'tan',hair:'dark',hairStyle:'short',hat:'none',sight:'classic',parkMax:1,economy:6,ownedSkins:['standard'],weaponSkin:'standard',grenades:0};
-try{profile.coins=Math.max(0,Number(localStorage.getItem('zenloxCoins'))||0);const saved=JSON.parse(localStorage.getItem(profileKey)||'null');if(saved&&typeof saved==='object'){profile.coins=Math.max(0,Number(saved.coins)||0);if(Number(saved.economy||0)<6&&Array.isArray(saved.owned)){for(const id of new Set(saved.owned))if(Object.hasOwn(previousPrices,id))profile.coins+=previousPrices[id]}if(profile.owned.includes(saved.equipped))profile.equipped=saved.equipped;for(const k of ['shirt','skin','hair'])if(Object.hasOwn(palettes[k],saved[k]))profile[k]=saved[k];if(hairStyles.includes(saved.hairStyle))profile.hairStyle=saved.hairStyle;if(['none','cap','visor','hood'].includes(saved.hat))profile.hat=saved.hat;if(['classic','dot','ring','precision'].includes(saved.sight))profile.sight=saved.sight;profile.parkMax=Math.min(3,Math.max(1,Math.floor(Number(saved.parkMax)||1)));profile.ownedSkins=skins.filter(s=>s.id==='standard'||(Array.isArray(saved.ownedSkins)&&saved.ownedSkins.includes(s.id))).map(s=>s.id);if(profile.ownedSkins.includes(saved.weaponSkin))profile.weaponSkin=saved.weaponSkin;profile.grenades=Math.min(999,Math.max(0,Math.floor(Number(saved.grenades)||0)))}}catch{}
+const profile={top:'hoodie',bottom:'jeans',shoes:'sneakers',accessory:'none',eye:'brown',coins:0,owned:gear.map(g=>g.id),equipped:'nova',shirt:'blue',skin:'tan',hair:'dark',hairStyle:'short',hat:'none',sight:'classic',parkMax:1,economy:6,ownedSkins:['standard'],weaponSkin:'standard',grenades:0};
+try{profile.coins=Math.max(0,Number(localStorage.getItem('zenloxCoins'))||0);const saved=JSON.parse(localStorage.getItem(profileKey)||'null');if(saved&&typeof saved==='object'){profile.coins=Math.max(0,Number(saved.coins)||0);if(Number(saved.economy||0)<6&&Array.isArray(saved.owned)){for(const id of new Set(saved.owned))if(Object.hasOwn(previousPrices,id))profile.coins+=previousPrices[id]}if(profile.owned.includes(saved.equipped))profile.equipped=saved.equipped;for(const k of ['shirt','skin','hair'])if(Object.hasOwn(palettes[k],saved[k]))profile[k]=saved[k];for(const k of wardrobeKeys)if(isGarment(k,saved[k]))profile[k]=saved[k];if(['brown','blue','green','grey'].includes(saved.eye))profile.eye=saved.eye;if(['classic','dot','ring','precision'].includes(saved.sight))profile.sight=saved.sight;profile.parkMax=Math.min(3,Math.max(1,Math.floor(Number(saved.parkMax)||1)));profile.ownedSkins=skins.filter(s=>s.id==='standard'||(Array.isArray(saved.ownedSkins)&&saved.ownedSkins.includes(s.id))).map(s=>s.id);if(profile.ownedSkins.includes(saved.weaponSkin))profile.weaponSkin=saved.weaponSkin;profile.grenades=Math.min(999,Math.max(0,Math.floor(Number(saved.grenades)||0)))}}catch{}
 const selected=()=>gear.find(g=>g.id===profile.equipped)||gear[0];
 const skinColor=(g,id=profile.weaponSkin)=>skins.find(s=>s.id===id)?.color??g.color;
 function save(){try{localStorage.setItem(profileKey,JSON.stringify(profile));localStorage.setItem('zenloxCoins',String(profile.coins))}catch{}$('wallet').textContent='🪙 '+profile.coins}
@@ -82,22 +223,22 @@ function box(w,h,d,x,y,z,color,parent=scene,extra={}){return mesh(new T.BoxGeome
 function cylinder(r1,r2,h,x,y,z,color,parent=scene,segments=16){return mesh(new T.CylinderGeometry(r1,r2,h,segments),color,x,y,z,parent)}
 function sphere(r,x,y,z,color,parent=scene,segments=16){return mesh(new T.SphereGeometry(r,segments,12),color,x,y,z,parent)}
 function group(x=0,y=0,z=0,parent=scene){const g=new T.Group();g.position.set(x,y,z);parent.add(g);return g}
-function cleanScene(){if(!scene)return;scene.traverse(o=>{if(o.isMesh){o.geometry?.dispose();o.material?.map?.dispose();if(Array.isArray(o.material))o.material.forEach(m=>m.dispose());else o.material?.dispose()}})}
+function cleanScene(){if(!scene)return;scene.traverse(o=>{if(o.isMesh){o.geometry?.dispose();if(o.material?.map&&!o.material.map.userData.shared)o.material.map.dispose();if(Array.isArray(o.material))o.material.forEach(m=>m.dispose());else o.material?.dispose()}})}
 function world(bg=0x9fc3d9){cleanScene();scene=new T.Scene();scene.background=new T.Color(bg);scene.fog=new T.Fog(bg,40,130);scene.add(new T.HemisphereLight(0xfff6e8,0x596f88,2.1));let sun=new T.DirectionalLight(0xfff1d9,2.6);sun.position.set(-16,30,18);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);Object.assign(sun.shadow.camera,{left:-38,right:38,top:38,bottom:-38,near:.5,far:90});sun.shadow.bias=-.0002;scene.add(sun);effects=[];targets=[];enemies=[];platforms=[];logs=[];shelter=null;obstacles=[];pulses=[];lastGrenade=-Infinity;lastGuestGrenade=-Infinity;pendulums=[];standingPlatform=-1}
 function oval(rx,ry,rz,x,y,z,color,parent=scene,segments=16){const m=sphere(1,x,y,z,color,parent,segments);m.scale.set(rx,ry,rz);return m}
 function capsule(rad,len,x,y,z,color,parent=scene){return mesh(new T.CapsuleGeometry(rad,Math.max(0,len-2*rad),4,10),color,x,y,z,parent)}
 function limbBetween(a,b,r,color,parent){const delta=b.clone().sub(a);const m=capsule(r,delta.length()+r,a.x+delta.x/2,a.y+delta.y/2,a.z+delta.z/2,color,parent);m.quaternion.setFromUnitVectors(V(0,1,0),delta.normalize());return m}
-function panel(points,width,color,parent,x=0,y=0,z=0){const s=new T.Shape();points.forEach(([a,b],i)=>i?s.lineTo(a,b):s.moveTo(a,b));s.closePath();let geo=new T.ExtrudeGeometry(s,{depth:width,bevelEnabled:true,bevelSize:.014,bevelThickness:.014,bevelSegments:1,steps:1});geo.translate(0,0,-width/2);const m=mesh(geo,color,x,y,z,parent,{roughness:.48,metalness:.25});m.rotation.y=Math.PI/2;return m}
-function makeGear(parent,g=selected(),skinId=profile.weaponSkin){const accent=skinColor(g,skinId),dark=0x202c38,metal=0x4c5c6e;const model=group(.36,1.26,-.32,parent);let compact=g.id==='vortex',auto=g.auto,len=compact?.25:auto?.49:.70;
- panel([[-.31,-.085],[-.31,.10],[.30,.10],[.43,.04],[.43,-.07],[.08,-.13],[-.15,-.13]],.16,dark,model);
- panel([[-.24,.015],[-.24,.105],[.32,.105],[.40,.035],[.15,-.035],[-.19,-.035]],.177,accent,model);
- panel([[-.35,.07],[-.58,.12],[-.64,.01],[-.55,-.16],[-.35,-.10]],.14,metal,model);
+function panel(points,width,color,parent,x=0,y=0,z=0){const s=new T.Shape();points.forEach(([a,b],i)=>i?s.lineTo(a,b):s.moveTo(a,b));s.closePath();let geo=new T.ExtrudeGeometry(s,{depth:width,bevelEnabled:true,bevelSize:.014,bevelThickness:.014,bevelSegments:1,steps:1});geo.translate(0,0,-width/2);geo.computeBoundingBox();const p=geo.attributes.position,uv=geo.attributes.uv,b=geo.boundingBox;for(let i=0;i<p.count;i++)uv.setXY(i,(p.getX(i)-b.min.x)/Math.max(.001,b.max.x-b.min.x),(p.getY(i)-b.min.y)/Math.max(.001,b.max.y-b.min.y));uv.needsUpdate=true;const m=mesh(geo,color,x,y,z,parent,{roughness:.48,metalness:.25});m.rotation.y=Math.PI/2;return m}
+function makeGear(parent,g=selected(),skinId=profile.weaponSkin){const accent=skinColor(g,skinId),dark=0x202c38,metal=0x4c5c6e;const model=group(.36,1.26,-.32,parent);let compact=g.id==='vortex',auto=g.auto,len=compact?.25:auto?.49:.70;let style=skinId==='standard'?(g.id==='ak47'?'leather':'carbon'):skinId==='obsidian'?'carbon':skinId;
+ weaponMap(panel([[-.31,-.085],[-.31,.10],[.30,.10],[.43,.04],[.43,-.07],[.08,-.13],[-.15,-.13]],.16,dark,model),dark,metal,'metal');
+ weaponMap(panel([[-.24,.015],[-.24,.105],[.32,.105],[.40,.035],[.15,-.035],[-.19,-.035]],.177,accent,model),accent,dark,style);
+ weaponMap(panel([[-.35,.07],[-.58,.12],[-.64,.01],[-.55,-.16],[-.35,-.10]],.14,metal,model),metal,accent,'carbon');
  panel([[-.10,-.09],[.02,-.09],[-.03,-.31],[-.17,-.27]],.105,dark,model);
- let front=box(.115,.12,len,0,.005,-.33-len/2,metal,model,{metalness:.45,roughness:.4});box(.14,.14,.12,0,.005,-.36-len,dark,model);
+ let front=weaponMap(box(.115,.12,len,0,.005,-.33-len/2,metal,model,{metalness:.45,roughness:.4}),metal,dark,'metal');box(.14,.14,.12,0,.005,-.36-len,dark,model);
  for(let i=0;i<4;i++)box(.18,.022,.043,0,.125,-.24+i*.085,0x293644,model);
  if(!auto){box(.07,.08,.23,0,.15,-.08,dark,model);const lens=cylinder(.087,.087,.33,0,.22,-.13,dark,model,18);lens.rotation.x=Math.PI/2;oval(.068,.068,.018,0,.22,-.305,0x447f9c,model);box(.10,.055,.10,0,.30,-.13,metal,model)}
  else{box(.10,.09,.13,0,.17,-.15,dark,model);box(.07,.04,.055,0,.235,-.15,accent,model)}
- const charge=panel([[.05,-.08],[.23,-.09],[.20,-.26],[.04,-.30],[-.02,-.23]],.10,accent,model);model.userData.charge=charge;
+ const charge=panel([[.05,-.08],[.23,-.09],[.20,-.26],[.04,-.30],[-.02,-.23]],.10,accent,model);weaponMap(charge,accent,dark,style);model.userData.charge=charge;for(let s of [-1,1]){box(.012,.036,.26,s*.094,.054,-.02,dark,model);for(let i=0;i<3;i++){let detail=box(.013,.012,.034,s*.10,.058,-.12+i*.07,accent,model);detail.rotation.x=.12}box(.015,.021,.12,s*.097,-.012,-.11,0xb6c4ce,model)}
  return model}
 
 function coiffure(head,color,style){if(style==='bald')return;
@@ -107,50 +248,97 @@ function coiffure(head,color,style){if(style==='bald')return;
  else if(style==='long'){for(let s of [-1,1]){oval(.082,.27,.11,s*.164,-.055,.075,color,head);oval(.075,.19,.075,s*.15,-.095,-.055,color,head)}oval(.185,.24,.093,0,-.045,.13,color,head)}
  else if(style==='swept'){for(let i=0;i<5;i++){let tuft=oval(.063,.107,.085,-.14+i*.066,.19-i*.014,-.085,color,head,12);tuft.rotation.z=-.7}}
  else{for(let i=0;i<5;i++){let tuft=oval(.045,.064,.08,-.14+i*.066,.195,-.055,color,head,10);tuft.rotation.z=-.25+i*.12}}}
+function botLook(i){const outfits=['techwear','varsity','camo','sport','denim','puffer'];const styles=['short','swept','spiky','curly','long','short'];return {...profile,top:outfits[i%6],bottom:['cargo','jeans','forest','jogger','ripped','cream'][i%6],shoes:['boots','high','runner','sneakers','skate','boots'][i%6],skin:['tan','light','deep','brown','light','tan'][i%6],hair:['dark','gold','brown','dark','pink','brown'][i%6],hairStyle:styles[i%6],hat:['helmet','cap','bucket','headphones','none','hood'][i%6],accessory:['mask','none','backpack','glasses','chain','scarf'][i%6],eye:['brown','blue','green','brown','blue','green'][i%6]}}
+function addHat(head,hat,cloth){const type=hat[5],color=hat[2],accent=hat[3];if(type==='none')return;
+ if(type==='cap'){clothMap(oval(.211,.090,.202,0,.209,0,color,head),hat);clothMap(oval(.195,.029,.147,0,.145,-.200,color,head),hat);box(.055,.037,.018,0,.202,-.193,accent,head)}
+ else if(type==='visor'){oval(.203,.064,.045,0,.058,-.178,color,head);const visor=oval(.184,.036,.027,0,.058,-.218,accent,head);visor.material.metalness=.45;visor.material.emissive.setHex(0x123d3c)}
+ else if(type==='hood'){clothMap(oval(.212,.142,.206,0,.17,.025,color,head),hat);clothMap(cylinder(.211,.211,.05,0,.128,.012,color,head),hat,true);sphere(.045,0,.31,.022,accent,head)}
+ else if(type==='bucket'){clothMap(cylinder(.17,.218,.14,0,.222,.0,color,head),hat);clothMap(cylinder(.268,.262,.025,0,.151,0,color,head),hat);clothMap(cylinder(.214,.217,.022,0,.19,0,accent,head),hat,true)}
+ else if(type==='headphones'){const hoop=mesh(new T.TorusGeometry(.221,.021,8,28,Math.PI),color,0,.018,.02,head);for(let s of [-1,1]){oval(.05,.101,.082,s*.21,.025,.02,color,head);oval(.026,.075,.062,s*.248,.025,.02,accent,head)}}
+ else if(type==='helmet'){clothMap(oval(.215,.154,.21,0,.144,.035,color,head),hat);for(let s of [-1,1])oval(.059,.19,.15,s*.17,.018,.045,color,head);oval(.201,.055,.042,0,.07,-.182,accent,head)}
+}
+function addAccessory(root,torso,head,item){const color=item[2],accent=item[3];switch(item[5]){
+ case 'glasses':for(let s of [-1,1]){box(.112,.067,.027,s*.076,.043,-.195,color,head,{metalness:.2});box(.092,.044,.008,s*.076,.043,-.212,0x354b61,head,{metalness:.5,roughness:.2});}box(.046,.016,.018,0,.049,-.202,color,head);break;
+ case 'scarf':clothMap(oval(.159,.066,.15,0,1.52,0,color,root),item);clothMap(box(.105,.32,.045,.086,.61,-.223,color,torso),item);break;
+ case 'backpack':clothMap(oval(.215,.29,.135,0,.37,.25,color,torso),item);clothMap(box(.28,.155,.05,0,.27,.374,color,torso),item,true);for(let s of [-1,1]){clothMap(box(.065,.55,.047,s*.20,.33,-.205,color,torso),item);box(.063,.05,.055,s*.20,.32,-.235,accent,torso)}break;
+ case 'chain':{const chain=mesh(new T.TorusGeometry(.142,.017,6,25,Math.PI),color,0,.59,-.206,torso,{metalness:.6,roughness:.3});chain.rotation.z=Math.PI;oval(.028,.039,.017,0,.43,-.217,accent,torso)}break;
+ case 'mask':clothMap(oval(.16,.095,.044,0,-.071,-.168,color,head),item);for(let s of [-1,1])oval(.049,.031,.023,s*.114,-.065,-.191,accent,head);break;
+ }}
 function person(parent=scene,zombie=false,robot=false,look=profile,variantOverride=null){
- const g=group(0,0,0,parent);let variant=zombie?(Number.isInteger(variantOverride)?Math.max(0,Math.min(3,variantOverride)):Math.floor(Math.random()*4)):0;
- let cloth=robot?0x546c79:zombie?[0x4e5243,0x69604d,0x3e5b55,0x64636a][variant]:palettes.shirt[look.shirt],
- skin=robot?0x859eac:zombie?[0x9ca486,0x889989,0xa6aa91,0x8e9e84][variant]:palettes.skin[look.skin],
- hair=zombie?0x4d4a3b:palettes.hair[look.hair],trousers=robot?0x283a49:zombie?0x393e3d:0x26374d;
- const torso=group(0,.78,0,g);oval(.31,.245,.18,0,.12,0,trousers,torso);if(!zombie&&!robot){panel([[-.23,.04],[-.31,.54],[-.22,.65],[.22,.65],[.31,.54],[.23,.04]],.36,cloth,torso).rotation.y=0;oval(.31,.13,.20,0,.54,0,cloth,torso);box(.40,.065,.37,0,.10,0,0x303b49,torso);box(.075,.065,.027,.02,.10,-.20,0x8996a7,torso)}else{oval(.36,.39,.195,0,.40,0,cloth,torso);oval(.33,.21,.21,0,.55,-.006,cloth,torso);}
- if(!robot){const zipper=capsule(.014,.56,0,.37,-.198,zombie?0x343b37:0xb8c3c6,torso);zipper.castShadow=false;for(let s of [-1,1]){let seam=capsule(.012,.22,s*.20,.33,-.176,zombie?0x51534a:0x26394e,torso);seam.rotation.z=s*.12;seam.castShadow=false}}
- else{oval(.22,.22,.07,0,.46,-.206,0x222c34,torso);oval(.105,.105,.04,0,.46,-.271,0xffa74d,torso)}
- const neck=capsule(.098,.23,0,1.56,0,skin,g);
- const head=group(0,1.79,-.025,g);
- oval(.195,.232,.183,0,.02,0,skin,head,20);oval(.154,.131,.15,0,-.11,-.035,skin,head);
- if(robot){oval(.184,.115,.055,0,.035,-.169,0x1c2a31,head);oval(.118,.042,.032,0,.045,-.216,0xffb948,head)}
+ const g=group(0,0,0,parent);let variant=zombie?(Number.isInteger(variantOverride)?Math.max(0,Math.min(3,variantOverride)):Math.floor(Math.random()*4)):robot?(Number.isInteger(variantOverride)?Math.abs(variantOverride)%6:0):0;
+ if(robot)look=botLook(variant);
+ const top=garment('top',look.top),bottom=garment('bottom',look.bottom),shoe=garment('shoes',look.shoes),hat=garment('hat',look.hat),accessory=garment('accessory',look.accessory);
+ let cloth=zombie?[0x4e5243,0x69604d,0x3e5b55,0x64636a][variant]:top[2],
+ skin=zombie?[0x9ca486,0x889989,0xa6aa91,0x8e9e84][variant]:(palettes.skin[look.skin]||palettes.skin.tan),
+ hair=zombie?0x4d4a3b:(palettes.hair[look.hair]||palettes.hair.dark),trousers=zombie?0x393e3d:bottom[2];
+ const torso=group(0,.78,0,g);
+ if(zombie){oval(.31,.245,.18,0,.12,0,trousers,torso);oval(.36,.39,.195,0,.40,0,cloth,torso);oval(.33,.21,.21,0,.55,-.006,cloth,torso);let seam=capsule(.014,.56,0,.37,-.198,0x343b37,torso);seam.castShadow=false}
  else{
-  for(const s of [-1,1]){oval(.043,.074,.038,s*.195,-.015,.002,skin,head);oval(.057,.039,.025,s*.075,.041,-.165,zombie?0x515a4b:0x65574d,head);oval(.039,.025,.018,s*.075,.041,-.184,zombie?0xd4e7b5:0xf5f2eb,head);oval(.013,.015,.008,s*.075,.041,-.199,zombie?0x889659:0x233541,head);let brow=capsule(.012,.101,s*.075,.095,-.178,zombie?0x4a5347:hair,head);brow.rotation.z=Math.PI/2+s*(zombie?.17:.04);brow.castShadow=false}
-  oval(.034,.059,.042,0,-.015,-.184,skin,head);oval(.061,.019,.018,0,-.103,-.169,zombie?0x4e5547:0x864f43,head);
-  if(zombie){oval(.181,.083,.162,0,.20,.012,0xc96b98,head);for(let n=0;n<6;n++){const side=n<3?-1:1,depth=(n%3-1)*.085;let lobe=oval(.091,.059,.067,side*.075,.245,depth-.015,n%2?0xf0a0bd:0xdf83ad,head,12);lobe.rotation.z=side*.16}oval(.187,.105,.095,0,.05,.106,hair,head)}else coiffure(head,hair,look.hairStyle||'short');
+  clothMap(oval(.28,.17,.175,0,.10,0,trousers,torso),bottom);
+  const p=panel([[-.235,.055],[-.30,.53],[-.21,.66],[.21,.66],[.30,.53],[.235,.055]],top[5]==='puffer'?.41:.345,cloth,torso);p.rotation.y=0;clothMap(p,top);
+  clothMap(oval(.302,.125,.192,0,.54,0,cloth,torso),top);clothMap(box(.48,.065,.36,0,.075,0,top[3],torso),top,true);
+  let t=top[5];
+  if(t==='hoodie'){clothMap(oval(.19,.13,.145,0,.66,.11,cloth,torso),top);clothMap(oval(.175,.09,.11,0,.19,-.181,cloth,torso),top);for(let s of [-1,1])capsule(.009,.17,s*.058,.47,-.188,top[3],torso)}
+  if(['jacket','varsity','shirt','puffer'].includes(t)){box(.023,.51,.025,0,.36,-.192,0x9dabb8,torso);if(t==='shirt'||top[0]==='denim')for(let j=0;j<5;j++)sphere(.017,0,.18+j*.09,-.213,0xc3b7a4,torso,8);
+  for(let s of [-1,1]){const pocket=clothMap(box(.13,.135,.035,s*.15,.30,-.184,cloth,torso),top);pocket.rotation.z=s*.07;box(.134,.014,.025,s*.15,.35,-.209,top[3],torso)}}
+  if(t==='puffer')for(let y=.17;y<.56;y+=.095)clothMap(oval(.265,.055,.207,0,y,0,cloth,torso),top);
+  if(t==='tee'){const emblem=mesh(new T.IcosahedronGeometry(.088,0),top[3],0,.43,-.193,torso);emblem.scale.set(1,.75,.10);box(.145,.022,.015,0,.33,-.188,top[3],torso)}
+  if(t==='varsity'){const patch=mesh(new T.CircleGeometry(.051,16),top[3],-.14,.51,-.196,torso);patch.rotation.y=Math.PI}
  }
+ const neck=capsule(.092,.22,0,1.55,0,skin,g);
+ const head=group(0,1.79,-.025,g);
+ oval(.188,.224,.177,0,.022,0,skin,head,20);oval(.148,.13,.146,0,-.105,-.027,skin,head);
+ const eyeColour=zombie?0x889659:({brown:0x5c4637,blue:0x557c9c,green:0x4e6f56,grey:0x6d7f89}[look.eye]||0x233541);
+ for(const s of [-1,1]){
+  oval(.04,.066,.039,s*.19,-.014,.005,skin,head);oval(.021,.038,.026,s*.204,-.014,-.001,zombie?0x65745c:skin,head);
+  oval(.054,.034,.024,s*.071,.036,-.162,zombie?0x515a4b:skin,head);oval(.041,.025,.019,s*.071,.036,-.179,zombie?0xd4e7b5:0xf5f2eb,head);oval(.017,.020,.008,s*.071,.036,-.196,eyeColour,head);oval(.009,.012,.006,s*.071,.036,-.202,0x202832,head);oval(.005,.005,.005,s*.071-.004,.043,-.207,0xffffff,head);
+  let brow=capsule(.010,.102,s*.071,.092,-.174,zombie?0x4a5347:hair,head);brow.rotation.z=Math.PI/2+s*(zombie?.17:.04);brow.castShadow=false;
+ }
+ oval(.031,.057,.044,0,-.012,-.18,skin,head);oval(.048,.014,.017,0,-.098,-.168,zombie?0x4e5547:0x8e5c4c,head);if(!zombie)oval(.036,.007,.013,0,-.104,-.18,0xbb8270,head);
+ if(zombie){oval(.181,.083,.162,0,.20,.012,0xc96b98,head);for(let n=0;n<6;n++){const side=n<3?-1:1,depth=(n%3-1)*.085;let lobe=oval(.091,.059,.067,side*.075,.245,depth-.015,n%2?0xf0a0bd:0xdf83ad,head,12);lobe.rotation.z=side*.16}oval(.187,.105,.095,0,.05,.106,hair,head)}
+ else coiffure(head,hair,look.hairStyle||'short');
  let arms=[],elbows=[],legs=[],knees=[];
  for(const s of [-1,1]){
-  const arm=group(s*.32,1.42,0,g);oval(.135,.145,.133,0,0,0,cloth,arm);capsule(.107,.34,0,-.16,0,cloth,arm);const elbow=group(0,-.29,0,arm);oval(.087,.19,.085,0,-.13,0,skin,elbow);oval(.083,.099,.063,0,-.30,-.015,skin,elbow);arms.push(arm);elbows.push(elbow);
-  const leg=group(s*.154,.81,0,g);oval(.145,.245,.143,0,-.17,0,trousers,leg);const knee=group(0,-.35,0,leg);oval(.107,.197,.11,0,-.17,0,trousers,knee);oval(.111,.087,.19,0,-.385,-.064,0x202a32,knee);if(!zombie&&!robot){box(.218,.035,.28,0,-.432,-.064,0x9caab6,knee);box(.19,.035,.045,0,-.33,-.16,0xbec9d3,knee);oval(.118,.05,.11,0,-.255,0,0x233349,arm)}legs.push(leg);knees.push(knee)
+  const arm=group(s*.32,1.42,0,g),elbow=group(0,-.28,0,arm);
+  const shoulder=oval(.133,.14,.132,0,0,0,cloth,arm),upper=capsule(.105,.34,0,-.16,0,cloth,arm);
+  if(!zombie){clothMap(shoulder,top,top[5]==='varsity');clothMap(upper,top,top[5]==='varsity')}
+  if(!zombie&&top[5]!=='tee'){clothMap(oval(.096,.19,.098,0,-.13,0,cloth,elbow),top,top[5]==='varsity');clothMap(cylinder(.094,.087,.06,0,-.25,0,top[3],elbow),top,true)}
+  else{oval(.084,.18,.082,0,-.13,0,skin,elbow)}
+  oval(.075,.085,.054,0,-.30,-.010,skin,elbow);if(!zombie)oval(.027,.051,.035,s*.06,-.286,-.030,skin,elbow);
+  arms.push(arm);elbows.push(elbow);
+  const leg=group(s*.151,.81,0,g),knee=group(0,-.35,0,leg);
+  if(zombie){oval(.145,.245,.143,0,-.17,0,trousers,leg);oval(.107,.197,.11,0,-.17,0,trousers,knee);oval(.111,.087,.19,0,-.385,-.064,0x202a32,knee)}
+  else{
+   let short=bottom[5]==='shorts',wide=bottom[5]==='cargo';clothMap(capsule(wide?.146:.133,.425,0,-.16,0,trousers,leg),bottom);
+   if(short){oval(.097,.175,.1,0,-.15,0,skin,knee);clothMap(cylinder(.139,.139,.034,0,-.03,0,trousers,knee),bottom,true)}
+   else{clothMap(capsule(wide?.114:.108,.38,0,-.17,0,trousers,knee),bottom);if(wide){clothMap(box(.08,.14,.17,s*.10,-.17,0,bottom[3],leg),bottom,true)}}
+   const height=shoe[5]==='boots'||shoe[5]==='high'?.117:.077;clothMap(oval(.113,height,.18,0,-.375,-.067,shoe[2],knee),shoe);box(.218,.038,.292,0,-.434,-.064,shoe[3],knee);clothMap(oval(.096,.052,.09,0,-.34,-.16,shoe[3],knee),shoe,true);for(let k=0;k<3;k++)box(.092,.013,.024,0,-.31-k*.006,-.075-k*.033,0xe3e6e8,knee)
+  }
+  legs.push(leg);knees.push(knee)
  }
- if(!zombie&&!robot){if(look.hat==='cap'){oval(.205,.083,.194,0,.208,0,cloth,head);oval(.186,.029,.135,0,.143,-.198,cloth,head)}else if(look.hat==='visor'){oval(.19,.064,.045,0,.045,-.173,0x55e6f4,head)}else if(look.hat==='hood'){oval(.209,.125,.203,0,.173,.035,cloth,head)}}
- if(zombie){g.scale.setScalar(.92+variant*.045);head.rotation.z=variant%2===0?.60:-.42;head.rotation.x=.25;head.position.x=variant%2===0?.075:-.055;head.position.y=1.75;torso.rotation.x=.14;let collar=oval(.14,.07,.15,0,1.57,0,0x444c43,g);collar.rotation.z=head.rotation.z*.4;}
- g.userData={arms,elbows,legs,knees,head,torso,tool:null,zombie,robot,variant};return g
+ if(!zombie){addHat(head,hat,cloth);addAccessory(g,torso,head,accessory)}
+ if(zombie){g.scale.setScalar(.92+variant*.045);head.rotation.z=variant%2===0?.60:-.42;head.rotation.x=.25;head.position.x=variant%2===0?.075:-.055;head.position.y=1.75;torso.rotation.x=.14;let collar=oval(.14,.07,.15,0,1.57,0,0x444c43,g);collar.rotation.z=head.rotation.z*.4}
+ g.userData={arms,elbows,legs,knees,head,torso,tool:null,zombie,robot,variant,wardrobe:{top:top[0],bottom:bottom[0],shoes:shoe[0],hat:hat[0],accessory:accessory[0]}};return g
 }
+
 function animatePerson(g,walk,phase){let a=g.userData;for(let i=0;i<2;i++){let s=i===0?1:-1;let swing=walk?Math.sin(phase*(a.zombie?6.5:10))* (a.zombie?.43:.65)*s:0;a.legs[i].rotation.x=swing;a.knees[i].rotation.x=walk?Math.max(0,-swing)*.65:0;
  if(a.zombie){a.arms[i].rotation.x=-1.74+swing*.19;a.arms[i].rotation.z=s*.13;a.elbows[i].rotation.x=-.09}else if(a.tool){a.arms[i].rotation.x=-.73;a.elbows[i].rotation.x=-.68}else{a.arms[i].rotation.x=-swing*.75;a.elbows[i].rotation.x=-.14+Math.min(0,swing)*.2}}a.torso.rotation.z=walk?Math.sin(phase*5)*.035:0;if(a.zombie)a.head.rotation.z=(a.variant%2===0?.60:-.42)+Math.sin(phase*3.2)*.07}
 function makeAvatar(showTool){avatar=person();if(showTool)avatar.userData.tool=makeGear(avatar)}
-function preview(){world(0x30435f);scene.fog=null;box(80,.4,80,0,-.2,0,0x344960);cylinder(1.45,1.65,.24,0,.12,0,0x152739);cylinder(1.4,1.4,.04,0,.26,0,0x4bc8db);cylinder(1.29,1.29,.08,0,.29,0,0x263e56);makeAvatar(true);avatar.position.y=.33;avatar.rotation.y=Math.PI+.35;cam.fov=43;cam.updateProjectionMatrix();positionPreview()}
-function positionPreview(){const narrow=innerWidth<720&&innerHeight>=500;if(narrow){cam.position.set(0,2.5,8.0);cam.lookAt(0,-.65,0)}else{cam.position.set(-2.2,2.55,6.6);cam.lookAt(-1.9,1.2,0)}}
+function preview(){world(0x30435f);scene.fog=null;box(80,.4,80,0,-.2,0,0x344960);cylinder(1.45,1.65,.24,0,.12,0,0x152739);cylinder(1.4,1.4,.04,0,.26,0,0x4bc8db);cylinder(1.29,1.29,.08,0,.29,0,0x263e56);makeAvatar(!catalogOpen);avatar.position.y=.33;avatar.rotation.y=Math.PI+.35+previewAngle;cam.fov=43;cam.updateProjectionMatrix();positionPreview()}
+function positionPreview(){const narrow=innerWidth<720&&innerHeight>=500;if(narrow){cam.position.set(0,2.5,catalogOpen?8.5:8.0);cam.lookAt(0,catalogOpen?-.40:-.65,0)}else{cam.position.set(-2.2,2.55,6.6);cam.lookAt(-1.9,1.2,0)}}
 function changeScreen(next){screen=next;$('menu').classList.toggle('hidden',next!=='menu');$('shop').classList.toggle('hidden',next!=='shop');$('levels').classList.toggle('hidden',next!=='levels');$('lobby').classList.toggle('hidden',next!=='lobby');if(next!=='play')$('duelResult').classList.add('hidden');$('top').classList.toggle('hidden',next==='play');$('hud').classList.toggle('hidden',next!=='play');$('controls').classList.toggle('hidden',next!=='play');$('inventory').classList.toggle('hidden',next!=='play'||mode==='parkour');if(next==='play'&&mode!=='parkour')updateInventory();$('cross').classList.toggle('hidden',next!=='play'||mode==='parkour');$('scope').classList.toggle('hidden',next!=='play'||!zoomed)}
-function shopTab(tab){let clothes=tab==='avatar',cosmetic=tab==='skins';$('tabGear').classList.toggle('active',tab==='gear');$('tabSkins').classList.toggle('active',cosmetic);$('tabAvatar').classList.toggle('active',clothes);$('gearList').classList.toggle('hidden',tab!=='gear');$('skinList').classList.toggle('hidden',!cosmetic);$('avatarList').classList.toggle('hidden',!clothes);$('shopNote').textContent='';$('sightRow').classList.toggle('hidden',tab!=='gear');$('sight').value=profile.sight;if(clothes)for(const k of ['shirt','skin','hair','hairStyle','hat'])$(k).value=profile[k];if(cosmetic)fillSkins()}
+function shopTab(tab){let clothes=tab==='avatar',cosmetic=tab==='skins';catalogOpen=clothes;previewAngle=0;$('shop').classList.toggle('catalogMode',clothes);$('tabGear').classList.toggle('active',tab==='gear');$('tabSkins').classList.toggle('active',cosmetic);$('tabAvatar').classList.toggle('active',clothes);$('gearList').classList.toggle('hidden',tab!=='gear');$('skinList').classList.toggle('hidden',!cosmetic);$('avatarList').classList.toggle('hidden',!clothes);$('shopNote').textContent='';$('sightRow').classList.toggle('hidden',tab!=='gear');$('sight').value=profile.sight;if(clothes){for(const k of ['skin','hair','eye'])$(k).value=profile[k];fillCatalog()}if(cosmetic)fillSkins();preview()}
 function makeShopItem(title,description,color,buttonLabel,disabled,click){let item=document.createElement('div');item.className='item';const details=document.createElement('div'),name=document.createElement('b'),desc=document.createElement('small');if(color!==null){let sw=document.createElement('span');sw.className='swatch';sw.style.background='#'+color.toString(16).padStart(6,'0');name.append(sw)}name.append(document.createTextNode(title));desc.textContent=description;details.append(name,desc);const b=document.createElement('button');b.textContent=buttonLabel;b.disabled=disabled;b.onclick=click;item.append(details,b);return item}
 function fillGear(){const list=$('gearList');list.replaceChildren();for(const g of gear){const equipped=profile.equipped===g.id;list.append(makeShopItem(g.name,g.desc+' · Gratuite',skinColor(g),equipped?'Équipée':'Équiper',equipped,()=>{equipWeapon(g.id);preview();fillGear();$('shopNote').textContent=g.name+' équipée gratuitement.'}))}}
 function fillSkins(){const list=$('skinList');list.replaceChildren();for(const s of skins){let owned=profile.ownedSkins.includes(s.id),active=profile.weaponSkin===s.id;list.append(makeShopItem(s.name,'Skin cosmétique · Aucun bonus de puissance',s.color??0x64c9df,active?'Équipé':owned?'Équiper':'🪙 '+s.price,active,()=>{if(!owned){if(profile.coins<s.price){$('shopNote').textContent='Il te manque '+(s.price-profile.coins)+' pièces.';return}profile.coins-=s.price;profile.ownedSkins.push(s.id)}profile.weaponSkin=s.id;save();preview();fillSkins();$('shopNote').textContent='Skin '+s.name+' équipé !'}))}
  list.append(makeShopItem('💣 Grenade arcade','Stock : '+profile.grenades+' · Objet à usage unique',null,'🪙 '+grenadePrice,false,()=>{if(profile.coins<grenadePrice){$('shopNote').textContent='Il te manque '+(grenadePrice-profile.coins)+' pièces.';return}if(profile.grenades>=999){$('shopNote').textContent='Stock plein.';return}profile.coins-=grenadePrice;profile.grenades++;save();fillSkins();$('shopNote').textContent='Grenade ajoutée à ton inventaire.'}))}
-$('shopOpen').onclick=()=>{changeScreen('shop');fillGear();shopTab('gear')};$('shopBack').onclick=()=>changeScreen('menu');$('tabGear').onclick=()=>{fillGear();shopTab('gear')};$('tabSkins').onclick=()=>shopTab('skins');$('tabAvatar').onclick=()=>shopTab('avatar');
+$('shopOpen').onclick=()=>{changeScreen('shop');fillGear();shopTab('gear')};$('shopBack').onclick=()=>{catalogOpen=false;previewAngle=0;preview();changeScreen('menu')};$('tabGear').onclick=()=>{fillGear();shopTab('gear')};$('tabSkins').onclick=()=>shopTab('skins');$('tabAvatar').onclick=()=>shopTab('avatar');
 function replaceTool(player,g,skinId){if(!player)return;const old=player.userData.tool;if(old){player.remove(old);old.traverse(o=>{if(o.isMesh){o.geometry?.dispose();o.material?.dispose()}})}player.userData.tool=makeGear(player,g,skinId)}
 function equipWeapon(id){if(!gear.some(g=>g.id===id))return;if(profile.equipped!==id)reloadState=null;profile.equipped=id;shooting=false;save();if(screen==='play'&&mode!=='parkour'){replaceTool(avatar,selected(),profile.weaponSkin);updateInventory();if(mode==='duel'||isCoop())sendMatch({type:'equip',weapon:id,skin:profile.weaponSkin});toast(selected().name+' équipée')}}
 function cycleWeapon(){let i=gear.findIndex(g=>g.id===profile.equipped);equipWeapon(gear[(i+1)%gear.length].id)}
 function updateInventory(){if(screen!=='play'||mode==='parkour')return;$('equippedLabel').textContent='Équipée : '+selected().name;const list=$('weaponSlots');list.replaceChildren();for(const g of gear){const b=document.createElement('button');b.textContent=g.short;b.className=g.id===profile.equipped?'active':'';b.onclick=()=>equipWeapon(g.id);b.setAttribute('aria-label','Équiper '+g.name);list.append(b)}const gr=document.createElement('button');gr.textContent='💣 '+profile.grenades;gr.className='grenade'+(profile.grenades===0?' empty':'');gr.onclick=throwGrenade;gr.setAttribute('aria-label','Lancer une grenade ('+profile.grenades+' dans le stock)');list.append(gr);ammoUI()}
 $('switchWeapon').onclick=cycleWeapon;$('reloadBtn').onclick=beginReload;
-for(const k of ['shirt','skin','hair','hairStyle','hat'])$(k).onchange=()=>{profile[k]=$(k).value;save();preview();$('shopNote').textContent='Personnage mis à jour.'};$('avatarDone').onclick=()=>{save();changeScreen('menu')};
+for(const k of ['skin','hair','eye'])$(k).onchange=()=>{profile[k]=$(k).value;save();preview();$('shopNote').textContent='Personnage mis à jour.'};$('turnAvatar').onclick=()=>{previewAngle=(previewAngle+Math.PI/2)%(Math.PI*2)};$('avatarDone').onclick=()=>{save();catalogOpen=false;previewAngle=0;preview();changeScreen('menu')};
 const sightNames={classic:'Croix',dot:'Point lumineux',ring:'Cercle',precision:'Précision'};
 function applySight(){for(const k of Object.keys(sightNames)){$('cross').classList.toggle(k,k===profile.sight);$('scope').classList.toggle(k,k===profile.sight)}$('sight').value=profile.sight}
 $('sight').onchange=()=>{profile.sight=$('sight').value;save();applySight();$('shopNote').textContent='Viseur '+sightNames[profile.sight]+' enregistré.'};
@@ -171,7 +359,7 @@ function landscape(){
 function arena(){landscape();const path=mesh(new T.PlaneGeometry(30,40),0x7d8179,0,.025,-12,scene,{map:groundTexture()});path.rotation.x=-Math.PI/2;for(let i=0;i<7;i++)box(.033,.016,34,-12+i*4,.05,-12,0xb7b8a7);for(let i=0;i<8;i++){const x=i%2?-14:14,z=-2-i*3;for(let j=0;j<3;j++){let bag=oval(.65,.19,.34,x,.18+j*.32,z,0x948975,scene,12);bag.rotation.y=Math.PI/2}}
  box(34,2.8,.7,0,1.4,-32,0x777e79);for(let i=-16;i<=16;i+=4){box(.28,3.0,.95,i,1.5,-32,0x485650);for(let j=0;j<4;j++)box(3.65,.025,.02,i+1.9,.45+j*.59,-31.63,0x59645f)}
 }
-function target(i){const g=group((i%5-2)*5,.04,-12-Math.floor(i/5)*11);const bot=person(g,false,true);bot.rotation.y=Math.PI;bot.scale.setScalar(1.08+(i%3)*.11);g.userData={index:i,baseX:g.position.x,baseZ:g.position.z,bot,phase:i*1.73+Math.random()*.7,born:time};targets.push(g)}
+function target(i){const g=group((i%5-2)*5,.04,-12-Math.floor(i/5)*11);const bot=person(g,false,true,profile,i);bot.rotation.y=Math.PI;bot.scale.setScalar(1.08+(i%3)*.11);g.userData={index:i,baseX:g.position.x,baseZ:g.position.z,bot,phase:i*1.73+Math.random()*.7,born:time};targets.push(g)}
 function moveRobots(t){for(const root of targets){const a=root.userData,i=a.index,local=t-a.born,oldX=root.position.x,oldZ=root.position.z,rate=1.35+(i%3)*.25;root.position.x=a.baseX+Math.sin(local*rate+a.phase)*(1.55+(i%3)*.35);root.position.z=a.baseZ+Math.sin(local*.9+a.phase*1.9)*(1.1+(i%2)*.7);let phase=(local+a.phase)% (3.4+(i%3)*.45),height=phase<.85?4*(phase/.85)*(1-phase/.85)*(1.1+(i%2)*.3):0;root.position.y=.04+height;let dx=root.position.x-oldX,dz=root.position.z-oldZ;if(Math.abs(dx)+Math.abs(dz)>.001){let desired=Math.atan2(-dx,-dz);a.bot.rotation.y+=Math.atan2(Math.sin(desired-a.bot.rotation.y),Math.cos(desired-a.bot.rotation.y))*.12}animatePerson(a.bot,true,local*1.35+i);if(height>.12)for(let k=0;k<2;k++){a.bot.userData.knees[k].rotation.x=.55+height*.18;a.bot.userData.arms[k].rotation.x=-.40}}}
 function defeatRobot(root,amount=selected().reward){if(!targets.includes(root))return;const idx=root.userData.index;targets.splice(targets.indexOf(root),1);freeObject(root);reward(amount);target(idx)}
 function zombie(){if(enemies.length>=12|| (isCoop()&&peerRole==='guest'))return;const a=Math.random()*Math.PI*2;const g=person(scene,true);g.position.set(Math.max(-18,Math.min(18,pos.x+Math.sin(a)*15)),0,Math.max(-28,Math.min(10,pos.z+Math.cos(a)*15)));if(shelter&&Math.abs(g.position.x-shelter.x)<3&&Math.abs(g.position.z-shelter.z)<3)g.position.z=shelter.z-4;g.userData.life=1;g.userData.netId=++zombieSerial;enemies.push(g)}
@@ -241,11 +429,11 @@ function partyLobby(){let count=1+partyReady().length;$('partyOptions').classLis
 function bindParty(c,gen){if(gen!==netGeneration||matchId||partyPeers.size>=3){c.on('open',()=>{try{c.send({type:'reject',reason:'Salon plein ou partie déjà lancée.'});setTimeout(()=>c.close(),300)}catch{}});return}
  const id=partyIds.slice(1).find(id=>!partyPeers.has(id)),r={id,conn:c,ready:false};partyPeers.set(id,r);
  const remove=()=>{if(gen!==netGeneration||partyPeers.get(id)!==r)return;partyPeers.delete(id);if(r.avatar)freeObject(r.avatar);partyPlayers.delete(id);if(matchId){toast('Un joueur a quitté la partie');sendSurvivalState(true)}else partyLobby()};
- c.on('data',d=>{if(gen!==netGeneration||partyPeers.get(id)!==r||!d||typeof d!=='object')return;if(d.type==='hello'&&d.protocol===7&&!matchId&&!r.ready){r.ready=true;r.look=sanitizeLook(d.look);partyLobby();lobbyStatus('Invite tes amis puis lance la partie.');return}if(r.ready&&d.id===matchId&&matchId)receivePartyHost(r,d)});
+ c.on('data',d=>{if(gen!==netGeneration||partyPeers.get(id)!==r||!d||typeof d!=='object')return;if(d.type==='hello'&&d.protocol===8&&!matchId&&!r.ready){r.ready=true;r.look=sanitizeLook(d.look);partyLobby();lobbyStatus('Invite tes amis puis lance la partie.');return}if(r.ready&&d.id===matchId&&matchId)receivePartyHost(r,d)});
  c.on('close',remove);c.on('error',remove);setTimeout(()=>{if(!r.ready&&partyPeers.get(id)===r){remove();try{c.close()}catch{}}},25000)}
 function makePartyAvatar(r){r.avatar=person(scene,false,false,r.look);r.avatar.userData.tool=makeGear(r.avatar,gear.find(g=>g.id===r.look.equipped)||gear[0],r.look.weaponSkin);r.avatar.position.set(r.pose.x,.04,r.pose.z);r.avatar.rotation.y=r.pose.yaw;}
 function partySpawn(id,roster,self){clearTimeout(netTimeout);sessionKind=lobbyKind='survie';partySelf=self;matchId=id;matchEnded=false;guestAwarded=0;lastSurvivalState=-Infinity;lastPoseAt=-Infinity;hitSeq=0;partyPlayers.clear();start('survie');for(const v of roster){if(v.id===self||!partyIds.includes(v.id))continue;const r=peerRole==='host'?partyPeers.get(v.id):{id:v.id};if(!r)continue;r.look=sanitizeLook(v.look);r.hp=100;r.score=0;r.lastHit=r.lastAction=r.lastGrenade=-Infinity;r.lastSeq=0;r.pose={x:startX(v.id),z:0,yaw:0,move:false};makePartyAvatar(r);partyPlayers.set(r.id,r)}$('duelResult').classList.add('hidden');toast('Survie en équipe : '+roster.length+' joueurs');sendSurvivalState(true)}
-function launchParty(){if(peerRole!=='host'||!partyReady().length)return;const id=newCode(),roster=[{id:'P1',look:ownLook()},...partyReady().map(r=>({id:r.id,look:r.look}))];for(const r of partyReady())sendParty(r,{type:'begin',protocol:7,kind:'survie',id,self:r.id,roster});partySpawn(id,roster,'P1')}
+function launchParty(){if(peerRole!=='host'||!partyReady().length)return;const id=newCode(),roster=[{id:'P1',look:ownLook()},...partyReady().map(r=>({id:r.id,look:r.look}))];for(const r of partyReady())sendParty(r,{type:'begin',protocol:8,kind:'survie',id,self:r.id,roster});partySpawn(id,roster,'P1')}
 $('partyStart').onclick=launchParty;
 function partyPose(v){return v&&[v.x,v.z,v.yaw].every(Number.isFinite)?{x:Math.max(-18,Math.min(18,v.x)),z:Math.max(-30,Math.min(11,v.z)),yaw:v.yaw%(Math.PI*2),move:!!v.move}:null}
 function receivePartyHost(r,d){if(d.type==='rematch'&&matchEnded){$('duelMessage').textContent='Un ami veut rejouer !';return}if(matchEnded||!r.pose)return;
@@ -266,36 +454,36 @@ function hideRoom(){roomCode='';$('roomCodeBox').classList.add('hidden')}
 function closeNetwork(){netGeneration++;clearTimeout(netTimeout);for(const r of partyPeers.values())try{r.conn.close()}catch{}partyPeers.clear();partyPlayers.clear();partySelf='P1';$('partyOptions').classList.add('hidden');let c=peerConn,p=peerClient;peerConn=null;peerClient=null;peerRole='';matchId='';sessionKind='';remotePose=null;remoteAvatar=null;matchEnded=false;try{c?.close()}catch{}try{p?.destroy()}catch{}setLobbyBusy(false);hideRoom()}
 function networkFail(message){let inDuel=(mode==='duel'||isCoop())&&screen==='play';closeNetwork();if(inDuel){mode='';shooting=false;resetInput();preview();changeScreen('lobby')}lobbyStatus(message)}
 function getPeerLibrary(){if(window.Peer)return Promise.resolve(window.Peer);if(peerLoad)return peerLoad;peerLoad=new Promise((resolve,reject)=>{let script=document.createElement('script'),timer=setTimeout(()=>{script.remove();reject(new Error('timeout'))},12000);script.src='https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js';script.async=true;script.onload=()=>{clearTimeout(timer);window.Peer?resolve(window.Peer):reject(new Error('lib'))};script.onerror=()=>{clearTimeout(timer);script.remove();reject(new Error('lib'))};document.head.append(script)}).catch(e=>{peerLoad=null;throw e});return peerLoad}
-function ownLook(){return {shirt:profile.shirt,skin:profile.skin,hair:profile.hair,hairStyle:profile.hairStyle,hat:profile.hat,equipped:profile.equipped,weaponSkin:profile.weaponSkin}}
-function sanitizeLook(v){let look={shirt:'green',skin:'tan',hair:'dark',hairStyle:'short',hat:'none',equipped:'nova',weaponSkin:'standard'};if(v&&typeof v==='object'){for(let k of ['shirt','skin','hair'])if(typeof v[k]==='string'&&Object.hasOwn(palettes[k],v[k]))look[k]=v[k];if(hairStyles.includes(v.hairStyle))look.hairStyle=v.hairStyle;if(['none','cap','visor','hood'].includes(v.hat))look.hat=v.hat;if(gear.some(g=>g.id===v.equipped))look.equipped=v.equipped;if(skins.some(s=>s.id===v.weaponSkin))look.weaponSkin=v.weaponSkin}return look}
+function ownLook(){return {shirt:profile.shirt,skin:profile.skin,hair:profile.hair,hairStyle:profile.hairStyle,hat:profile.hat,top:profile.top,bottom:profile.bottom,shoes:profile.shoes,accessory:profile.accessory,eye:profile.eye,equipped:profile.equipped,weaponSkin:profile.weaponSkin}}
+function sanitizeLook(v){let look={shirt:'green',skin:'tan',hair:'dark',hairStyle:'short',hat:'none',top:'hoodie',bottom:'jeans',shoes:'sneakers',accessory:'none',eye:'brown',equipped:'nova',weaponSkin:'standard'};if(v&&typeof v==='object'){for(let k of ['shirt','skin','hair'])if(typeof v[k]==='string'&&Object.hasOwn(palettes[k],v[k]))look[k]=v[k];for(const k of wardrobeKeys)if(isGarment(k,v[k]))look[k]=v[k];if(['brown','blue','green','grey'].includes(v.eye))look.eye=v.eye;if(gear.some(g=>g.id===v.equipped))look.equipped=v.equipped;if(skins.some(s=>s.id===v.weaponSkin))look.weaponSkin=v.weaponSkin}return look}
 function sendNet(data){if(!peerConn?.open)return false;try{peerConn.send(data);return true}catch{return false}}
 function sendMatch(data){if(isCoop()&&peerRole==='host'){let ok=false;for(const r of partyReady())ok=sendParty(r,{...data,id:matchId})||ok;return ok}return sendNet({...data,id:matchId})}
 function openLobby(kind='duel'){closeNetwork();lobbyKind=kind;$('lobbyTitle').textContent=kind==='survie'?'Survie en équipe':'Duel privé 1 vs 1';$('lobbyDesc').textContent=kind==='survie'?'Jusqu’à 4 joueurs, avec une réserve de bois commune.':'Joue contre un ami, chacun sur son téléphone.';changeScreen('lobby');lobbyStatus('Choisis Créer un salon ou entre le code de ton ami.')}
 $('duelOpen').onclick=()=>openLobby('duel');$('coopOpen').onclick=()=>openLobby('survie');$('lobbyBack').onclick=()=>{closeNetwork();changeScreen('menu')};
 $('copyRoom').onclick=async()=>{if(!roomCode)return;try{await navigator.clipboard.writeText(roomCode);lobbyStatus('Code copié ! Envoie-le à ton ami.')}catch{lobbyStatus('Recopie le code affiché pour ton ami.')}};
 async function setupPeer(host){const code=host?newCode():$('joinCode').value.trim().toUpperCase().replace(/[\s-]/g,'');if(!host&&!/^[23456789A-HJ-NP-Z]{8}$/.test(code)){lobbyStatus('Le code doit contenir 8 caractères.');return}closeNetwork();let gen=netGeneration;peerRole=host?'host':'guest';setLobbyBusy(true);lobbyStatus(host?'Création du salon…':'Connexion au salon…');let Peer;try{Peer=await getPeerLibrary()}catch{if(gen===netGeneration)networkFail('Le service de connexion ne répond pas. Réessaie plus tard.');return}if(gen!==netGeneration)return;
- try{peerClient=host?new Peer('zenlox07-'+code):new Peer();}catch{networkFail('Impossible de démarrer la connexion.');return}
+ try{peerClient=host?new Peer('zenlox08-'+code):new Peer();}catch{networkFail('Impossible de démarrer la connexion.');return}
  netTimeout=setTimeout(()=>{if(gen===netGeneration)networkFail('Connexion trop longue. Réessaie sur un autre réseau.');},25000);
- peerClient.on('open',()=>{if(gen!==netGeneration)return;if(host){clearTimeout(netTimeout);roomCode=code;$('roomCode').textContent=code;$('roomCodeBox').classList.remove('hidden');lobbyStatus('Salon prêt. Attente de tes amis…');if(lobbyKind==='survie')partyLobby()}else{const c=peerClient.connect('zenlox07-'+code,{reliable:true,serialization:'json'});bindPeer(c,gen)}});
+ peerClient.on('open',()=>{if(gen!==netGeneration)return;if(host){clearTimeout(netTimeout);roomCode=code;$('roomCode').textContent=code;$('roomCodeBox').classList.remove('hidden');lobbyStatus('Salon prêt. Attente de tes amis…');if(lobbyKind==='survie')partyLobby()}else{const c=peerClient.connect('zenlox08-'+code,{reliable:true,serialization:'json'});bindPeer(c,gen)}});
  peerClient.on('connection',c=>{if(gen===netGeneration&&host&&lobbyKind==='survie'){bindParty(c,gen);return}if(gen!==netGeneration||!host||peerConn){setTimeout(()=>{try{c.close()}catch{}},300);return}bindPeer(c,gen);netTimeout=setTimeout(()=>{if(gen===netGeneration&&!matchId)networkFail('Ton ami n’a pas réussi à se connecter. Recrée un salon.');},25000)});
  peerClient.on('error',err=>{if(gen!==netGeneration)return;if(host&&lobbyKind==='survie'&&partyReady().length)return;const m=err?.type==='peer-unavailable'?'Salon introuvable. Vérifie le code et que ton ami est toujours connecté.':err?.type==='unavailable-id'?'Code déjà utilisé. Crée un nouveau salon.':'Connexion impossible. Réessaie ou change de réseau.';networkFail(m)});
  peerClient.on('disconnected',()=>{if(gen===netGeneration&&!peerConn?.open&&!partyReady().length)networkFail('Connexion interrompue. Recrée un salon.')});
 }
 $('createRoom').onclick=()=>setupPeer(true);$('joinRoom').onclick=()=>setupPeer(false);$('joinCode').onkeydown=e=>{if(e.key==='Enter')setupPeer(false)};
 function bindPeer(c,gen){if(gen!==netGeneration||peerConn){try{c.close()}catch{}return}peerConn=c;
- c.on('open',()=>{if(gen!==netGeneration||peerConn!==c)return;lobbyStatus('Connexion établie. En attente du lancement…');if(peerRole==='guest')sendNet({type:'hello',protocol:7,look:ownLook()})});
+ c.on('open',()=>{if(gen!==netGeneration||peerConn!==c)return;lobbyStatus('Connexion établie. En attente du lancement…');if(peerRole==='guest')sendNet({type:'hello',protocol:8,look:ownLook()})});
  c.on('data',d=>{if(gen===netGeneration&&peerConn===c)receiveNet(d)});
  c.on('close',()=>{if(gen===netGeneration&&peerConn===c)networkFail('Ton ami a quitté la partie.')});
  c.on('error',()=>{if(gen===netGeneration&&peerConn===c)networkFail('La connexion avec ton ami a été perdue.')});
 }
-function startHostMatch(){if((sessionKind||lobbyKind)==='survie'){launchParty();return}if(peerRole!=='host'||!peerConn?.open||!remoteLook)return;const id=newCode(),kind=sessionKind||lobbyKind;sendNet({type:'begin',protocol:7,id,kind,look:ownLook()});beginNetworkMatch(id,kind)}
+function startHostMatch(){if((sessionKind||lobbyKind)==='survie'){launchParty();return}if(peerRole!=='host'||!peerConn?.open||!remoteLook)return;const id=newCode(),kind=sessionKind||lobbyKind;sendNet({type:'begin',protocol:8,id,kind,look:ownLook()});beginNetworkMatch(id,kind)}
 function beginNetworkMatch(id,kind='duel'){clearTimeout(netTimeout);sessionKind=kind==='survie'?'survie':'duel';lobbyKind=sessionKind;$('lobbyTitle').textContent=sessionKind==='survie'?'Survie en équipe':'Duel privé 1 vs 1';$('lobbyDesc').textContent=sessionKind==='survie'?'Jusqu’à 4 joueurs, avec une réserve de bois commune.':'Joue contre un ami, chacun sur son téléphone.';matchId=id;matchEnded=false;hostHP=guestHP=remoteHP=100;guestScore=guestAwarded=0;lastSurvivalState=-Infinity;lastGuestAction=-Infinity;hitSeq=0;lastGuestSeq=0;lastGuestHit=-Infinity;lastPoseAt=-Infinity;remotePose=null;zombieSerial=0;shelterSerial=0;start(sessionKind);let look=remoteLook||sanitizeLook(null);remoteAvatar=person(scene,false,false,look);remoteAvatar.userData.tool=makeGear(remoteAvatar,gear.find(g=>g.id===look.equipped)||gear[0],look.weaponSkin);if(sessionKind==='survie'){remoteAvatar.position.set(peerRole==='host'?1.5:-1.5,.04,0);remoteAvatar.rotation.y=0}else{remoteAvatar.position.set(peerRole==='host'?3:-3,.04,peerRole==='host'?-21:6);remoteAvatar.rotation.y=peerRole==='host'?Math.PI:0}remotePose={x:remoteAvatar.position.x,z:remoteAvatar.position.z,yaw:remoteAvatar.rotation.y,move:false};$('duelResult').classList.add('hidden');toast(sessionKind==='survie'?'Survie en équipe !':'Duel lancé !');sendSurvivalState(true)}
 function receiveNet(d){if(!d||typeof d!=='object'||Array.isArray(d)||typeof d.type!=='string')return;
  if(d.type==='reject'&&peerRole==='guest'){networkFail('Salon plein ou partie déjà lancée.');return}
  if(d.type==='lobbyCount'&&peerRole==='guest'&&!matchId){clearTimeout(netTimeout);lobbyStatus(Math.min(4,Math.max(1,Number(d.count)||1))+' / 4 joueurs · L’hôte va lancer la partie.');return}
- if(d.type==='begin'&&peerRole==='guest'&&d.protocol===7&&d.kind==='survie'&&typeof d.id==='string'&&/^[23456789A-HJ-NP-Z]{8}$/.test(d.id)&&(!matchId||matchEnded)&&partyIds.slice(1).includes(d.self)&&Array.isArray(d.roster)&&d.roster.length>=2&&d.roster.length<=4){partySpawn(d.id,d.roster,d.self);return}
- if(d.type==='hello'&&peerRole==='host'&&!matchId&&d.protocol===7){remoteLook=sanitizeLook(d.look);startHostMatch();return}
- if(d.type==='begin'&&peerRole==='guest'&&d.protocol===7&&d.kind!=='survie'&&typeof d.id==='string'&&/^[23456789A-HJ-NP-Z]{8}$/.test(d.id)&&(!matchId||matchEnded)){remoteLook=sanitizeLook(d.look);beginNetworkMatch(d.id,d.kind);return}
+ if(d.type==='begin'&&peerRole==='guest'&&d.protocol===8&&d.kind==='survie'&&typeof d.id==='string'&&/^[23456789A-HJ-NP-Z]{8}$/.test(d.id)&&(!matchId||matchEnded)&&partyIds.slice(1).includes(d.self)&&Array.isArray(d.roster)&&d.roster.length>=2&&d.roster.length<=4){partySpawn(d.id,d.roster,d.self);return}
+ if(d.type==='hello'&&peerRole==='host'&&!matchId&&d.protocol===8){remoteLook=sanitizeLook(d.look);startHostMatch();return}
+ if(d.type==='begin'&&peerRole==='guest'&&d.protocol===8&&d.kind!=='survie'&&typeof d.id==='string'&&/^[23456789A-HJ-NP-Z]{8}$/.test(d.id)&&(!matchId||matchEnded)){remoteLook=sanitizeLook(d.look);beginNetworkMatch(d.id,d.kind);return}
  if(d.id!==matchId||!matchId||!(mode==='duel'||isCoop()))return;
  if(!isCoop()&&d.type==='equip'&&!matchEnded&&remoteLook&&gear.some(g=>g.id===d.weapon)&&skins.some(s=>s.id===d.skin)){remoteLook.equipped=d.weapon;remoteLook.weaponSkin=d.skin;replaceTool(remoteAvatar,gear.find(g=>g.id===d.weapon),d.skin);return}
  if(d.type==='grenadeRequest'&&peerRole==='host'&&!matchEnded&&remotePose){const now=performance.now()/1000;if(now-lastGuestGrenade<1.1)return;lastGuestGrenade=now;launchPulse(V(remotePose.x,0,remotePose.z),remotePose.yaw,'guest',true);return}
@@ -365,6 +553,6 @@ else{pos.x=Math.max(-18,Math.min(18,pos.x));pos.z=Math.max(-30,Math.min(11,pos.z
 walkTime+=dt;animatePerson(avatar,n>.05,walkTime);return true}
 function frame(){requestAnimationFrame(frame);const dt=Math.min(.045,clock.getDelta());if(screen==='play'){time+=dt;if(mode==='parkour')updateParkourMotion(time);if(!((mode==='duel'||isCoop())&&matchEnded)&&!physics(dt))return;if((mode==='duel'||isCoop())&&!updateNetwork(dt))return;if(!matchEnded)updateReload();if(shooting&&!matchEnded)action();if(mode==='sniper')moveRobots(time);
 if(mode==='survie'&&!matchEnded&&!updateSurvival(dt))return;updatePulses(dt);
-for(let i=effects.length-1;i>=0;i--)if(time>effects[i].expiry){let o=effects[i].object;scene.remove(o);o.geometry.dispose();o.material.dispose();effects.splice(i,1)}updateCamera();$('gameInfo').textContent=mode==='duel'?'TOI ❤️ '+Math.ceil(hp)+' · AMI ❤️ '+Math.ceil(remoteHP):(mode==='sniper'?selected().name:mode==='parkour'?'Niv. '+parkLevel+' · '+Math.min(platforms.length,Math.max(1,checkpoint+1))+'/'+platforms.length:'Vague '+wave+' · ❤️ '+Math.ceil(hp)+(isCoop()?' · 👥 '+(1+partyPlayers.size)+'/4':'')+' · 🪵 '+wood+(shelter?.stage>=2?' · 🏠 '+Math.ceil(shelter.hp)+'%':''))+' · 🪙 '+score+' ('+profile.coins+' total)'}else if(avatar){avatar.rotation.y=Math.PI+.3+Math.sin(performance.now()*.0007)*.4;animatePerson(avatar,false,0)}renderer.render(scene,cam)}
+for(let i=effects.length-1;i>=0;i--)if(time>effects[i].expiry){let o=effects[i].object;scene.remove(o);o.geometry.dispose();o.material.dispose();effects.splice(i,1)}updateCamera();$('gameInfo').textContent=mode==='duel'?'TOI ❤️ '+Math.ceil(hp)+' · AMI ❤️ '+Math.ceil(remoteHP):(mode==='sniper'?selected().name:mode==='parkour'?'Niv. '+parkLevel+' · '+Math.min(platforms.length,Math.max(1,checkpoint+1))+'/'+platforms.length:'Vague '+wave+' · ❤️ '+Math.ceil(hp)+(isCoop()?' · 👥 '+(1+partyPlayers.size)+'/4':'')+' · 🪵 '+wood+(shelter?.stage>=2?' · 🏠 '+Math.ceil(shelter.hp)+'%':''))+' · 🪙 '+score+' ('+profile.coins+' total)'}else if(avatar){avatar.rotation.y=Math.PI+.3+previewAngle+Math.sin(performance.now()*.0007)*(catalogOpen?.15:.4);animatePerson(avatar,false,0)}renderer.render(scene,cam)}
 preview();changeScreen('menu');$('loading').classList.add('hidden');frame();
 </script></body></html>
