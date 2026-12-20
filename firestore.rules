@@ -1,0 +1,157 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signed() { return request.auth != null; }
+    function me(uid) { return signed() && request.auth.uid == uid; }
+    function admin() { return signed() && exists(/databases/$(database)/documents/admins/$(request.auth.uid)); }
+    function wallet(uid) { return get(/databases/$(database)/documents/wallets/$(uid)).data; }
+    function afterWallet(uid) { return getAfter(/databases/$(database)/documents/wallets/$(uid)).data; }
+    function ledger(id) { return getAfter(/databases/$(database)/documents/ledger/$(id)).data; }
+    function skins() { return ['standard','ice','neon','flame','royal','obsidian']; }
+    function items() { return ['ice','neon','flame','royal','obsidian','grenades','wood']; }
+    function bounded(n, max) { return n is int && n >= 0 && n <= max; }
+    function validCode(c) { return c is string && c.matches('^[A-Z2-9]{10}$'); }
+    function validWallet(w) {
+      return w.keys().hasOnly(['code','coins','skins','grenades','wood','last'])
+        && w.keys().hasAll(['code','coins','skins','grenades','wood','last'])
+        && validCode(w.code) && bounded(w.coins,1000000000)
+        && w.skins is list && w.skins.size() <= 6 && w.skins.toSet().size() == w.skins.size()
+        && w.skins.hasOnly(skins()) && w.skins.hasAll(['standard'])
+        && bounded(w.grenades,100000) && bounded(w.wood,1000000)
+        && w.last is string && w.last.size() <= 80;
+    }
+    function defaultPrice(item) {
+      return item == 'ice' ? 45 : item == 'neon' ? 65 : item == 'flame' ? 90
+        : item == 'royal' ? 150 : item == 'obsidian' ? 110 : item == 'grenades' ? 25 : 10;
+    }
+    function price(item) {
+      return exists(/databases/$(database)/documents/prices/$(item)) ? get(/databases/$(database)/documents/prices/$(item)).data.price : defaultPrice(item);
+    }
+    function acceptedFriend(friend, from, to) {
+      let f = get(/databases/$(database)/documents/friends/$(friend)).data;
+      return f.status == 'accepted' && f.members.size()==2 && f.members.hasAll([from,to]);
+    }
+    function newLedger(id) {
+      return id is string && id.size() == 20
+        && !exists(/databases/$(database)/documents/ledger/$(id));
+    }
+    function transferWallet(uid, before, after, id) {
+      let t = ledger(id);
+      return t.kind == 'transfer' && t.from == request.auth.uid && t.from != t.to
+        && t.amount is int && t.amount > 0 && t.amount <= 1000000
+        && after.diff(before).affectedKeys().hasOnly(['coins','last'])
+        && ((uid == t.from && after.coins == before.coins - t.amount)
+          || (uid == t.to && after.coins == before.coins + t.amount));
+    }
+    function purchaseChange(before, after, item, amount) {
+      return after.coins == before.coins - amount && (
+        (skins().hasAny([item]) && item != 'standard' && !before.skins.hasAny([item])
+          && after.skins.hasAll(before.skins) && after.skins.hasAny([item])
+          && after.skins.size() == before.skins.size()+1
+          && after.diff(before).affectedKeys().hasOnly(['coins','skins','last']))
+        || (item=='grenades' && after.grenades == before.grenades+1
+          && after.diff(before).affectedKeys().hasOnly(['coins','grenades','last']))
+        || (item=='wood' && after.wood == before.wood+8
+          && after.diff(before).affectedKeys().hasOnly(['coins','wood','last']))
+      );
+    }
+    function claimChange(before, after, item, amount) {
+      return amount is int && amount > 0 && (
+        (item=='grenades' && amount <= 100 && after.grenades == before.grenades-amount
+          && after.diff(before).affectedKeys().hasOnly(['grenades','last']))
+        || (item=='wood' && amount <= 250 && after.wood == before.wood-amount
+          && after.diff(before).affectedKeys().hasOnly(['wood','last']))
+      );
+    }
+    function ownPurchaseOrClaim(uid,before,after,id) {
+      let t = ledger(id);
+      return me(uid) && t.from == uid && (
+        (t.kind == 'purchase' && items().hasAny([t.item]) && bounded(t.amount,1000000)
+          && purchaseChange(before,after,t.item,t.amount))
+        || (t.kind=='claim' && claimChange(before,after,t.item,t.amount))
+      );
+    }
+    match /admins/{uid} {
+      allow get: if me(uid);
+      allow list, write: if false;
+    }
+    match /codes/{code} {
+      allow get: if signed();
+      allow list, update, delete: if false;
+      allow create: if signed() && validCode(code) && request.resource.data.keys().hasOnly(['uid'])
+        && request.resource.data.uid == request.auth.uid
+        && afterWallet(request.auth.uid).code == code;
+    }
+    match /wallets/{uid} {
+      allow get: if me(uid) || admin();
+      allow list, delete: if false;
+      allow create: if me(uid) && validWallet(request.resource.data)
+        && request.resource.data.coins == 0 && request.resource.data.skins == ['standard']
+        && request.resource.data.grenades == 0 && request.resource.data.wood == 0 && request.resource.data.last == ''
+        && getAfter(/databases/$(database)/documents/codes/$(request.resource.data.code)).data.uid == uid;
+      allow update: if signed() && validWallet(request.resource.data)
+        && request.resource.data.code == resource.data.code && (
+          admin() || (request.resource.data.last != resource.data.last && newLedger(request.resource.data.last)
+            && (transferWallet(uid,resource.data,request.resource.data,request.resource.data.last)
+                || ownPurchaseOrClaim(uid,resource.data,request.resource.data,request.resource.data.last)))
+        );
+    }
+    match /prices/{item} {
+      allow get, list: if signed();
+      allow create, update: if admin() && items().hasAny([item])
+        && request.resource.data.keys().hasOnly(['price'])
+        && bounded(request.resource.data.price,1000000);
+      allow delete: if false;
+    }
+    function friendMember(f) { return signed() && f.members.hasAny([request.auth.uid]); }
+    function messageChoice(m) { return ['Salut !','On joue ?','Bien joué !','Merci !','Viens en survie !','À plus !'].hasAny([m]); }
+    match /friends/{id} {
+      allow get, list: if friendMember(resource.data);
+      allow create: if signed() && request.resource.data.keys().hasOnly(['from','to','members','status','message','sender','updatedAt','code'])
+        && request.resource.data.from == request.auth.uid && request.resource.data.to != request.auth.uid
+        && request.resource.data.members == [request.auth.uid,request.resource.data.to]
+        && validCode(request.resource.data.code)
+        && get(/databases/$(database)/documents/codes/$(request.resource.data.code)).data.uid == request.resource.data.to
+        && request.resource.data.status=='pending' && request.resource.data.message=='' && request.resource.data.sender==''
+        && request.resource.data.updatedAt==request.time;
+      allow update: if friendMember(resource.data) && (
+        (resource.data.status=='pending' && request.auth.uid==resource.data.to
+          && ['accepted','declined'].hasAny([request.resource.data.status])
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','updatedAt'])
+          && request.resource.data.updatedAt==request.time)
+        || (resource.data.status=='accepted' && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['message','sender','updatedAt'])
+          && messageChoice(request.resource.data.message) && request.resource.data.sender==request.auth.uid
+          && request.resource.data.updatedAt==request.time)
+        || (resource.data.status=='accepted' && request.resource.data.status=='declined'
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','updatedAt']) && request.resource.data.updatedAt==request.time)
+      );
+      allow delete: if false;
+    }
+    match /ledger/{id} {
+      allow get, list: if signed() && (resource.data.from == request.auth.uid || resource.data.to == request.auth.uid || admin());
+      allow create: if signed() && id.size()==20 && request.resource.data.from == request.auth.uid
+        && request.resource.data.at==request.time && (
+        (request.resource.data.kind=='transfer'
+          && request.resource.data.keys().hasOnly(['kind','from','to','amount','friend','at'])
+          && request.resource.data.to != request.auth.uid
+          && request.resource.data.amount is int && request.resource.data.amount>0 && request.resource.data.amount<=1000000
+          && acceptedFriend(request.resource.data.friend,request.auth.uid,request.resource.data.to)
+          && afterWallet(request.auth.uid).last==id && afterWallet(request.resource.data.to).last==id
+          && afterWallet(request.auth.uid).coins==wallet(request.auth.uid).coins-request.resource.data.amount
+          && afterWallet(request.resource.data.to).coins==wallet(request.resource.data.to).coins+request.resource.data.amount)
+        || (request.resource.data.kind=='purchase'
+          && request.resource.data.keys().hasOnly(['kind','from','to','item','amount','at'])
+          && request.resource.data.to==request.auth.uid && items().hasAny([request.resource.data.item])
+          && request.resource.data.amount==price(request.resource.data.item)
+          && afterWallet(request.auth.uid).last==id
+          && purchaseChange(wallet(request.auth.uid),afterWallet(request.auth.uid),request.resource.data.item,request.resource.data.amount))
+        || (request.resource.data.kind=='claim'
+          && request.resource.data.keys().hasOnly(['kind','from','to','item','amount','at'])
+          && request.resource.data.to==request.auth.uid && afterWallet(request.auth.uid).last==id
+          && claimChange(wallet(request.auth.uid),afterWallet(request.auth.uid),request.resource.data.item,request.resource.data.amount))
+      );
+      allow update, delete: if false;
+    }
+    match /{all=**} { allow read, write: if false; }
+  }
+}
