@@ -1,4 +1,6 @@
-import {firebaseConfig} from './firebase-config.js';
+import * as config from './firebase-config.js';
+const firebaseConfig=config.firebaseConfig;
+export const googleEnabled=config.googleEnabled===true;
 export const configured=!!(firebaseConfig?.apiKey&&firebaseConfig?.projectId&&firebaseConfig?.appId);
 export const goods={ice:{name:'Skin Glace',price:45},neon:{name:'Skin Néon',price:65},flame:{name:'Skin Flamme',price:90},royal:{name:'Skin Or royal',price:150},obsidian:{name:'Skin Obsidienne',price:110},grenades:{name:'Grenade arcade',price:25},wood:{name:'Bois ×8',price:10}};
 export const quickMessages=['Salut !','On joue ?','Bien joué !','Merci !','Viens en survie !','À plus !'];
@@ -26,6 +28,7 @@ async function ensureWallet(s,uid){
  }
  throw Error('Impossible de créer le code. Réessaie.');
 }
+export async function loginGoogle(){if(!googleEnabled)throw Error('Connexion Google non activée.');const s=await sdk();await s.signInWithPopup(s.auth,new s.GoogleAuthProvider())}
 export async function register(email,password){const s=await sdk();await s.createUserWithEmailAndPassword(s.auth,email,password)}
 export async function login(email,password){const s=await sdk();await s.signInWithEmailAndPassword(s.auth,email,password)}
 export async function logout(){const s=await sdk();await s.signOut(s.auth)}
